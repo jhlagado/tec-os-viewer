@@ -1,7 +1,7 @@
 {
-  "viewerCommit": "f4449261687dae3694db937733c0095a0e23bb3f",
-  "firmwareCommit": "2d1e70540f7901a189ee3e493030fc517269bdd1",
-  "firmwareRomSha256": "04ab62be235be439f8b69e691e7666252608bed98bbe5da08a3a5927f8f29fbd",
+  "viewerCommit": "8ca9d52d8f136f1b92310aee921d47ef39b9ddbc",
+  "firmwareCommit": "90ec6e83719c0a2e3b68752c88ef090c9a09c290",
+  "firmwareRomSha256": "55997dbc8801ea1f35d367038a2bab84502c2fff46cd35342e3ced9079ee3506",
   "publication": "standalone-demo",
   "payloads": {
     ".nojekyll": {
@@ -13,8 +13,8 @@
       "sha256": "6f0e2a6ac05068c54d7d82d92e437dadab46012bbafe641246bf429d88fb07e9"
     },
     "index.html": {
-      "bytes": 725977,
-      "sha256": "a6a8f9613287d36774b90841da803d4403ba4787bb4b3465081fbfd8c7fe7577"
+      "bytes": 726009,
+      "sha256": "bb6a963739113dd93f2f568e7fc3cb92d457e2dd8e1d609897860b31305f0880"
     }
   },
   "defaultColumns": 40,
@@ -41,11 +41,11 @@
     "binarySha256": "c1fa08cc2e19f13a56b41a484a56d9c9d1876ffa2d9ec4a82cdb780b962c3c5d"
   },
   "standaloneQa": {
-    "scope": "Two complete strict Viewer rounds at f444926 (Tecos 2d1e705, TBUG 1215559): 40 files, 238/238 each, with test/tbg 4/4 after each. Both standalone builds match the Chromium boot test.",
+    "scope": "Two complete strict Viewer rounds at 8ca9d52 (Tecos 90ec6e8, TBUG 1215559): 40 files, 238/238 each, with test/tbg 4/4 after each. Both standalone builds match the Chromium boot test.",
     "starterShell": "SHELL.SVC 9 pages (3,584 bytes on the card); DIR, COPY and SERVICES an overlay read from its file; the pager, history, CLS and prompt from the ROM; bare names run COM, then SVC, then CMD; built-ins first",
     "bareCcp": "The ROM CCP pages, keeps a 96-byte line history, clears with CLS and prompts d:LABEL>, e.g. A:SYSTEM>, with or without the shell"
   },
-  "previousQualification": "7959b58a108716af9d2ca697d4c063cece35023a",
+  "previousQualification": "f4449261687dae3694db937733c0095a0e23bb3f",
   "tas": {
     "tasCommit": "f1e4dbcb3ae48b18b7d06dfd395d19cfa0612d8e",
     "bytes": 10976,
@@ -129,7 +129,7 @@
   },
   "lcdKeys": "F1-F10 reach the matrix as Fn with a digit (F10 as Fn+0), whichever display was clicked",
   "rom": {
-    "used": 16141,
-    "free": 243
+    "used": 16135,
+    "free": 249
   }
 }
