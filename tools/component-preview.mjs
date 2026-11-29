@@ -53,7 +53,7 @@ try {
   const assets = JSON.parse(matches[0][1]);
   const recipe = JSON.parse(Buffer.from(assets['starter.recipe.json'], 'base64'));
   assert.equal(recipe.schema, 'tecos-file-recipe-v1');
-  recipe.name = 'Tecos TBUG preview';
+  recipe.name = 'Tecos component preview';
 
   const components = {};
   const inputs = [
@@ -93,8 +93,8 @@ try {
   const recipeBytes = Buffer.from(jsonText(recipe));
   assets['starter.recipe.json'] = recipeBytes.toString('base64');
   html = replaceExactly(html, assetMap, `  const files = ${JSON.stringify(assets)};`, 1);
-  html = replaceExactly(html, '<title>Tecos</title>', '<title>Tecos TBUG preview</title>', 1);
-  html = replaceExactly(html, '<h1>Tecos ', '<h1>Tecos TBUG preview ', 1);
+  html = replaceExactly(html, '<title>Tecos</title>', '<title>Tecos component preview</title>', 1);
+  html = replaceExactly(html, '<h1>Tecos ', '<h1>Tecos component preview ', 1);
   const componentLabels = inputs.map(([repository, commit]) => `${repository.toUpperCase()} <code>${commit.slice(0, 7)}</code>`);
   html = replaceExactly(html, '</h1>', '</h1>\n'
     + `      <p>Preview card: ${componentLabels.join(', ')}. `
@@ -126,9 +126,28 @@ try {
     payloads: { 'index.html': { bytes: preview.length, sha256: sha256(preview) } },
   };
   mkdirSync(outputDir);
-  writeFileSync(join(outputDir, 'index.html'), preview);
-  writeFileSync(join(outputDir, 'build-info.json'), jsonText(info));
-  console.log(`${outputDir}: ${preview.length} bytes, SHA-256 ${info.payloads['index.html'].sha256}`);
+  const canonical = join(outputDir, 'preview');
+  const legacy = join(outputDir, 'tbg-preview');
+  mkdirSync(canonical);
+  mkdirSync(legacy);
+  writeFileSync(join(canonical, 'index.html'), preview);
+  writeFileSync(join(canonical, 'build-info.json'), jsonText(info));
+  writeFileSync(join(legacy, 'build-info.json'), jsonText(info));
+  writeFileSync(join(legacy, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecos component preview</title>
+<link rel="canonical" href="../preview/">
+<meta http-equiv="refresh" content="0; url=../preview/">
+</head>
+<body>
+<p><a href="../preview/">Open the Tecos component preview</a></p>
+</body>
+</html>
+`);
+  console.log(`${canonical}: ${preview.length} bytes, SHA-256 ${info.payloads['index.html'].sha256}`);
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }

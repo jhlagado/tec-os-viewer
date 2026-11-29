@@ -265,9 +265,9 @@ assembles the book's STEP.ASM with TAS on the card, starts it with `tbug step`, 
 sets a breakpoint and checks the labels from STEP.TBG. The second drives Code,
 G, Esc, F5 to a line, step out and the help pages.
 
-## TBUG component preview
+## Component preview
 
-The [TBUG preview](https://jhlagado.github.io/tec-os-viewer/tbg-preview/)
+The [component preview](https://jhlagado.github.io/tec-os-viewer/preview/)
 runs candidate TBUG and TAS files on the standard Viewer and its pinned
 Tecos ROM. It has its own saved card and display preferences. A new pair
 of component commits starts with a fresh card.
@@ -285,8 +285,9 @@ TEST_CHROMIUM=/path/to/chromium node tools/smoke-component-preview.mjs <output-d
 Add `--ted <ted-sha>` after the output directory to include TED. The browser
 check then also opens `sample.asm` in TED and exits to the Tecos prompt.
 
-The generator writes `index.html` and `build-info.json` to the output
-directory. It checks the base page's published digest and records the three
-component files' commits, sizes and SHA-256 hashes. After the browser check,
-publish those two files under `tbg-preview/` on `gh-pages`. Refresh the
-standard Viewer base to preview against a different Tecos ROM.
+The generator writes the page and `build-info.json` under `preview/` in the
+output directory. It also writes the `tbg-preview/` redirect and a copy of the
+metadata for older links. It checks the base page's published digest and
+records the component files' commits, sizes and SHA-256 hashes. After the
+browser check, publish both directories on `gh-pages`. Refresh the standard
+Viewer base to preview against a different Tecos ROM.
