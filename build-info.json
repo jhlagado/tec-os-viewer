@@ -1,6 +1,6 @@
 {
-  "viewerCommit": "7959b58a108716af9d2ca697d4c063cece35023a",
-  "firmwareCommit": "4c555ffce55a0d4e7abe710092f1793f678dd012",
+  "viewerCommit": "f4449261687dae3694db937733c0095a0e23bb3f",
+  "firmwareCommit": "2d1e70540f7901a189ee3e493030fc517269bdd1",
   "firmwareRomSha256": "04ab62be235be439f8b69e691e7666252608bed98bbe5da08a3a5927f8f29fbd",
   "publication": "standalone-demo",
   "payloads": {
@@ -13,8 +13,8 @@
       "sha256": "6f0e2a6ac05068c54d7d82d92e437dadab46012bbafe641246bf429d88fb07e9"
     },
     "index.html": {
-      "bytes": 725934,
-      "sha256": "1d20ec7235ae29e4b9dd56e51c40d422c8755f7b3ca49e34466f7813081987af"
+      "bytes": 725977,
+      "sha256": "a6a8f9613287d36774b90841da803d4403ba4787bb4b3465081fbfd8c7fe7577"
     }
   },
   "defaultColumns": 40,
@@ -41,11 +41,11 @@
     "binarySha256": "c1fa08cc2e19f13a56b41a484a56d9c9d1876ffa2d9ec4a82cdb780b962c3c5d"
   },
   "standaloneQa": {
-    "scope": "Two complete strict Viewer rounds at 7959b58 (Tecos 4c555ff, TBUG 1215559): 40 files, 238/238 each, with test/tbg 4/4 after each.",
+    "scope": "Two complete strict Viewer rounds at f444926 (Tecos 2d1e705, TBUG 1215559): 40 files, 238/238 each, with test/tbg 4/4 after each. Both standalone builds match the Chromium boot test.",
     "starterShell": "SHELL.SVC 9 pages (3,584 bytes on the card); DIR, COPY and SERVICES an overlay read from its file; the pager, history, CLS and prompt from the ROM; bare names run COM, then SVC, then CMD; built-ins first",
     "bareCcp": "The ROM CCP pages, keeps a 96-byte line history, clears with CLS and prompts d:LABEL>, e.g. A:SYSTEM>, with or without the shell"
   },
-  "previousQualification": "7d6c6e53402a28cefc2f00ff9a74b601bbf7bb2c",
+  "previousQualification": "7959b58a108716af9d2ca697d4c063cece35023a",
   "tas": {
     "tasCommit": "f1e4dbcb3ae48b18b7d06dfd395d19cfa0612d8e",
     "bytes": 10976,
