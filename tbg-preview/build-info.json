@@ -2,23 +2,23 @@
   "publication": "component-preview",
   "viewerCommit": "8ca9d52d8f136f1b92310aee921d47ef39b9ddbc",
   "firmwareCommit": "90ec6e83719c0a2e3b68752c88ef090c9a09c290",
-  "basePagesCommit": "cb0eacbc51b3469698c0bf81ed51ff8e8442ddaa",
+  "basePagesCommit": "e56a054962667bbb7832ddaf7e3c62176890fe01",
   "basePageSha256": "bb6a963739113dd93f2f568e7fc3cb92d457e2dd8e1d609897860b31305f0880",
-  "storageNamespace": "tecos-preview-fae2394727b2-e153f0ba9a70-78b953b5b230",
+  "storageNamespace": "tecos-preview-c532ca4b4b58-e153f0ba9a70-78b953b5b230",
   "components": {
     "TBUG.SVC": {
       "repository": "jhlagado/tbug",
-      "commit": "fae2394727b26de5a8d4f258b0382006df8c2bb7",
+      "commit": "c532ca4b4b5846caa76daca8ee47086b39851b7b",
       "path": "dist/TBUG.SVC",
-      "bytes": 9776,
-      "sha256": "1c946ac182a47411a84977605309bfc6da18a84165c5bd7479d21d5d05dcfaea"
+      "bytes": 9975,
+      "sha256": "a9e61bff4507b536d8681d711ffcf8e251a0346cad91ca3756d2b07e1883a76e"
     },
     "TBUG.HLP": {
       "repository": "jhlagado/tbug",
-      "commit": "fae2394727b26de5a8d4f258b0382006df8c2bb7",
+      "commit": "c532ca4b4b5846caa76daca8ee47086b39851b7b",
       "path": "dist/TBUG.HLP",
-      "bytes": 3968,
-      "sha256": "b86212c71b988fffb0ff5962ba178b16789bfeaea07c6eae7cb0087bb93bf0b0"
+      "bytes": 4224,
+      "sha256": "2b2fcacfcd333bca5efff01f518a56f59b4317896fd860c22d0420abef280810"
     },
     "TAS.COM": {
       "repository": "jhlagado/tas",
@@ -35,11 +35,11 @@
       "sha256": "6a4b61549127219c3da318f46906497f32571a41d5a599fa609cf4946b38f305"
     }
   },
-  "starterRecipeSha256": "c5f1a549677759cd7e1aa64ceb95e50708444334fd198e5d81d24b57190c2cf7",
+  "starterRecipeSha256": "5b3cffe4843541a14c575bb68e67a75d48d0d52c9a0da77a7f354d7e730f49a3",
   "payloads": {
     "index.html": {
-      "bytes": 727580,
-      "sha256": "5d473c7d998c50317b834298772b4d13fb838e724d6cc97982feae8532dee6a6"
+      "bytes": 728184,
+      "sha256": "719b90863c69d1752816aaafcddd73dc0550e972482687c9c8ef0f8cb627bc5a"
     }
   }
 }
