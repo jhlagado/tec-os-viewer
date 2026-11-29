@@ -2,23 +2,23 @@
   "publication": "component-preview",
   "viewerCommit": "8ca9d52d8f136f1b92310aee921d47ef39b9ddbc",
   "firmwareCommit": "90ec6e83719c0a2e3b68752c88ef090c9a09c290",
-  "basePagesCommit": "23f4a43662e47020f603aa05780af80e96af1671",
+  "basePagesCommit": "112a10015bb0ae267f43769539b4150abf48cbbf",
   "basePageSha256": "bb6a963739113dd93f2f568e7fc3cb92d457e2dd8e1d609897860b31305f0880",
-  "storageNamespace": "tecos-preview-29075c124bff-e153f0ba9a70-78b953b5b230",
+  "storageNamespace": "tecos-preview-e3389a203389-e153f0ba9a70-78b953b5b230",
   "components": {
     "TBUG.SVC": {
       "repository": "jhlagado/tbug",
-      "commit": "29075c124bfffee7bbae0cef150588825f5ab24c",
+      "commit": "e3389a203389c9388aef22adea72e8617056bd8e",
       "path": "dist/TBUG.SVC",
-      "bytes": 10030,
-      "sha256": "e5e48cb7cf2fc34d2d73153b39c1b49df25ce2486822b650bfd86db8756201dd"
+      "bytes": 10343,
+      "sha256": "3deb5ea830ae5ea75a728d22d2acac9540231fd7329b633c4ba11aa62254e0e3"
     },
     "TBUG.HLP": {
       "repository": "jhlagado/tbug",
-      "commit": "29075c124bfffee7bbae0cef150588825f5ab24c",
+      "commit": "e3389a203389c9388aef22adea72e8617056bd8e",
       "path": "dist/TBUG.HLP",
       "bytes": 4224,
-      "sha256": "006ce9084de5ba2c7585abbdf25bed6567e4c1774e6d2cd0fc700b8d4844ef2e"
+      "sha256": "28faf92c8fb95b6f3ca6a3d7890432494bfed5d866466862f2addda5af902b6c"
     },
     "TAS.COM": {
       "repository": "jhlagado/tas",
@@ -35,11 +35,11 @@
       "sha256": "6a4b61549127219c3da318f46906497f32571a41d5a599fa609cf4946b38f305"
     }
   },
-  "starterRecipeSha256": "235303f830b6c0dc56d09d27952b124184370f1ef2dee57f96d42eda659d8831",
+  "starterRecipeSha256": "ac7a0c7b211828d7a5162ce45868d4b7fae777d34cc2fd12a90a576b9de74e54",
   "payloads": {
     "index.html": {
-      "bytes": 728264,
-      "sha256": "062c2ccfc5750d277be950d31e2330fa2296490e581ec48045794e6ed2003e2e"
+      "bytes": 728680,
+      "sha256": "1de6c5620a3b113e7b1cb838fff7c1c3f010334bfc56ed6be1e635f12fbc15db"
     }
   }
 }
