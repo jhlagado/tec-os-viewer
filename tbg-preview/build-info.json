@@ -2,37 +2,37 @@
   "publication": "component-preview",
   "viewerCommit": "f4449261687dae3694db937733c0095a0e23bb3f",
   "firmwareCommit": "2d1e70540f7901a189ee3e493030fc517269bdd1",
-  "basePagesCommit": "b9ec26540c7a8d8aaabf1b1e3edb4b47f5fe200d",
+  "basePagesCommit": "98e19d1c229dd1cd0cfb9cf728282e2b06dd806e",
   "basePageSha256": "a6a8f9613287d36774b90841da803d4403ba4787bb4b3465081fbfd8c7fe7577",
-  "storageNamespace": "tecos-preview-e2261b811bd4-4c3b31fe7302",
+  "storageNamespace": "tecos-preview-e895997de613-e153f0ba9a70",
   "components": {
     "TBUG.SVC": {
       "repository": "jhlagado/tbug",
-      "commit": "e2261b811bd4c57138779a676756ea84b8fa6de9",
+      "commit": "e895997de613502822c1e7b7dbc065e6b907f9b0",
       "path": "dist/TBUG.SVC",
-      "bytes": 9595,
-      "sha256": "47685d50a4e599c630c6a4443c13371caecc05325e7bd41ce15f55d2da2a42ac"
+      "bytes": 9626,
+      "sha256": "f0c9051335470744cfaa2d7dab6a9cb7e154f53ea29ef48524a78dd308442406"
     },
     "TBUG.HLP": {
       "repository": "jhlagado/tbug",
-      "commit": "e2261b811bd4c57138779a676756ea84b8fa6de9",
+      "commit": "e895997de613502822c1e7b7dbc065e6b907f9b0",
       "path": "dist/TBUG.HLP",
       "bytes": 3712,
       "sha256": "8ff84f5ca668d1ca53f786fc71f2ed11e88ebf37736ac13f6c810ae5ca9fdd96"
     },
     "TAS.COM": {
       "repository": "jhlagado/tas",
-      "commit": "4c3b31fe7302090c0c6d76adde074575ec69e8e9",
+      "commit": "e153f0ba9a7034210cb7e1efa2f85d5ac2e830de",
       "path": "dist/TAS.COM",
-      "bytes": 11118,
-      "sha256": "857cfefee2961dfc0076063d4ab9f7ae44b9fae7a45527f968137174b82a05fb"
+      "bytes": 11096,
+      "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
     }
   },
-  "starterRecipeSha256": "4fb7fce9c6afc1a66da00e238d4bea7607a50e967d8383d81c3bf7d7a5414f4a",
+  "starterRecipeSha256": "a570f0ebd788e981767bc98bfa9173d40f99a46f06c761a5ece5a34ec0d66882",
   "payloads": {
     "index.html": {
-      "bytes": 726875,
-      "sha256": "e2a7c0f48364e503bbf5cb92cf746ef4ef3e49f3abfb9bd00d779d1337f51215"
+      "bytes": 726887,
+      "sha256": "6bd83437ac876ba95bff76574c8e4151b40a53ba4ff800bb26adc31c283f3750"
     }
   }
 }
