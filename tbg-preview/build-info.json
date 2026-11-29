@@ -2,23 +2,23 @@
   "publication": "component-preview",
   "viewerCommit": "8ca9d52d8f136f1b92310aee921d47ef39b9ddbc",
   "firmwareCommit": "90ec6e83719c0a2e3b68752c88ef090c9a09c290",
-  "basePagesCommit": "445a002b6f920b0a2a1e8d2fb6c78d36b383d21d",
+  "basePagesCommit": "cb0eacbc51b3469698c0bf81ed51ff8e8442ddaa",
   "basePageSha256": "bb6a963739113dd93f2f568e7fc3cb92d457e2dd8e1d609897860b31305f0880",
-  "storageNamespace": "tecos-preview-e895997de613-e153f0ba9a70-78b953b5b230",
+  "storageNamespace": "tecos-preview-fae2394727b2-e153f0ba9a70-78b953b5b230",
   "components": {
     "TBUG.SVC": {
       "repository": "jhlagado/tbug",
-      "commit": "e895997de613502822c1e7b7dbc065e6b907f9b0",
+      "commit": "fae2394727b26de5a8d4f258b0382006df8c2bb7",
       "path": "dist/TBUG.SVC",
-      "bytes": 9626,
-      "sha256": "f0c9051335470744cfaa2d7dab6a9cb7e154f53ea29ef48524a78dd308442406"
+      "bytes": 9776,
+      "sha256": "1c946ac182a47411a84977605309bfc6da18a84165c5bd7479d21d5d05dcfaea"
     },
     "TBUG.HLP": {
       "repository": "jhlagado/tbug",
-      "commit": "e895997de613502822c1e7b7dbc065e6b907f9b0",
+      "commit": "fae2394727b26de5a8d4f258b0382006df8c2bb7",
       "path": "dist/TBUG.HLP",
-      "bytes": 3712,
-      "sha256": "8ff84f5ca668d1ca53f786fc71f2ed11e88ebf37736ac13f6c810ae5ca9fdd96"
+      "bytes": 3968,
+      "sha256": "b86212c71b988fffb0ff5962ba178b16789bfeaea07c6eae7cb0087bb93bf0b0"
     },
     "TAS.COM": {
       "repository": "jhlagado/tas",
@@ -35,11 +35,11 @@
       "sha256": "6a4b61549127219c3da318f46906497f32571a41d5a599fa609cf4946b38f305"
     }
   },
-  "starterRecipeSha256": "1317c84a81b9940fd86009876666c31f84c3aa737d729b60edb7d4bd73a5c641",
+  "starterRecipeSha256": "c5f1a549677759cd7e1aa64ceb95e50708444334fd198e5d81d24b57190c2cf7",
   "payloads": {
     "index.html": {
-      "bytes": 727022,
-      "sha256": "3fa09e78b18f8328a0eab78e388e97d811ce82fa6efffaff8e7598df7aa44aa2"
+      "bytes": 727580,
+      "sha256": "5d473c7d998c50317b834298772b4d13fb838e724d6cc97982feae8532dee6a6"
     }
   }
 }
