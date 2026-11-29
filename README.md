@@ -264,3 +264,26 @@ The TBUG browser tests are outside `npm test`. Run them with
 assembles the book's STEP.ASM with TAS on the card, starts it with `tbug step`, steps,
 sets a breakpoint and checks the labels from STEP.TBG. The second drives Code,
 G, Esc, F5 to a line, step out and the help pages.
+
+## TBUG component preview
+
+The [TBUG preview](https://jhlagado.github.io/tec-os-viewer/tbg-preview/)
+runs candidate TBUG and TAS files on the standard Viewer and its pinned
+Tecos ROM. It has its own saved card and display preferences. A new pair
+of component commits starts with a fresh card.
+
+To generate and check a preview, pass the full commits for the Viewer Pages
+base, TBUG and TAS, and a new output directory. The generator needs Git read
+access to all three repositories. The browser check uses Playwright from the
+Tecos submodule, with an explicit Chromium path when required.
+
+```sh
+node tools/component-preview.mjs <pages-sha> <tbug-sha> <tas-sha> <new-output-dir>
+TEST_CHROMIUM=/path/to/chromium node tools/smoke-component-preview.mjs <output-dir>
+```
+
+The generator writes `index.html` and `build-info.json` to the output
+directory. It checks the base page's published digest and records the three
+component files' commits, sizes and SHA-256 hashes. After the browser check,
+publish those two files under `tbg-preview/` on `gh-pages`. Refresh the
+standard Viewer base to preview against a different Tecos ROM.
