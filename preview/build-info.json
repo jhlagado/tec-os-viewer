@@ -1,45 +1,41 @@
 {
-  "publication": "component-preview",
-  "viewerCommit": "8ca9d52d8f136f1b92310aee921d47ef39b9ddbc",
-  "firmwareCommit": "90ec6e83719c0a2e3b68752c88ef090c9a09c290",
-  "basePagesCommit": "ff94ce6b489ed168755841aa40324a2b5ca7aa2f",
-  "basePageSha256": "bb6a963739113dd93f2f568e7fc3cb92d457e2dd8e1d609897860b31305f0880",
-  "storageNamespace": "tecos-preview-4470e86ec6b9-e153f0ba9a70-78b953b5b230",
+  "publication": "firmware-preview",
+  "viewerCommit": "1686db770c4b29530230c2281413f03c92f913b2",
+  "firmwareCommit": "612ca82a14210fd96bb9a8773703a1b96a1be586",
+  "firmwareAbi": 6,
+  "firmwareSha256": "22f3fe27c2bd4dd0ad36519ff779ce46c7560958b18ac0c24242cb3c37170daa",
+  "storageNamespace": "tecos-preview-abi6-612ca82a1421",
   "components": {
-    "TBUG.SVC": {
-      "repository": "jhlagado/tbug",
-      "commit": "4470e86ec6b924e6982ad8a5f56e599b8bbbbb9a",
-      "path": "dist/TBUG.SVC",
-      "bytes": 10322,
-      "sha256": "97c0b230700244bbc5bdf085210b657bff1b371e683650378437410c84c76049"
-    },
-    "TBUG.HLP": {
-      "repository": "jhlagado/tbug",
-      "commit": "4470e86ec6b924e6982ad8a5f56e599b8bbbbb9a",
-      "path": "dist/TBUG.HLP",
-      "bytes": 4224,
-      "sha256": "28faf92c8fb95b6f3ca6a3d7890432494bfed5d866466862f2addda5af902b6c"
-    },
     "TAS.COM": {
-      "repository": "jhlagado/tas",
       "commit": "e153f0ba9a7034210cb7e1efa2f85d5ac2e830de",
-      "path": "dist/TAS.COM",
-      "bytes": 11096,
       "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
     },
+    "TBUG.SVC": {
+      "commit": "2648969a5d781a20aa59206ab68a448e8fd4b4b8",
+      "sha256": "1b4d8233e9366b0b013018acdb16fcda566cdd27b11972dffc3f91b1566ecd17"
+    },
     "TED.COM": {
-      "repository": "jhlagado/ted",
-      "commit": "78b953b5b2306d3fe2358549326d4e1320e0a8a9",
-      "path": "dist/TED.COM",
-      "bytes": 16208,
-      "sha256": "6a4b61549127219c3da318f46906497f32571a41d5a599fa609cf4946b38f305"
+      "commit": "716ce039f2c15a3fd6e4ffaca3f631f8ad93f08b",
+      "sha256": "18c247a308982fa0d9b2bf673fb18a43357cd65a54798995f03b7c7da63ec836"
+    },
+    "BAZ.COM": {
+      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
+      "sha256": "5dd7c7a94016a177bb9fa23431e4eb0fb69b7c9743ea25ee8de1fa28086d1387"
+    },
+    "BAZC.COM": {
+      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
+      "sha256": "27649bc0946a070f3d39ac5155de1cb5e51974b5811f7d8d58ac563c2cb7b972"
+    },
+    "BAZC.RTL": {
+      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
+      "sha256": "427b0275aecf98f1eacdca89a39c25c47a7ef69f6e2cf63b5a011f61a87ae359"
     }
   },
-  "starterRecipeSha256": "32b5f6e047ba52dbc17ce045ea1c2426a9205a6b94120f86936c20b01018486c",
+  "starterRecipeSha256": "07ef71abbb3c566fe42e68fa03fbeceac615cd89d5413059ab83a80ff17b1237",
   "payloads": {
     "index.html": {
-      "bytes": 728652,
-      "sha256": "6f75390ae5fef46f891ff812e1d3ba442c049a19c75c7c28497fb6e84ed7b285"
+      "bytes": 728379,
+      "sha256": "1957c2e437a89f562a2b48824e1b0eb736db5f245dab5362b447e391de289dab"
     }
   }
 }
