@@ -2,20 +2,20 @@
   "publication": "component-preview",
   "viewerCommit": "8ca9d52d8f136f1b92310aee921d47ef39b9ddbc",
   "firmwareCommit": "90ec6e83719c0a2e3b68752c88ef090c9a09c290",
-  "basePagesCommit": "112a10015bb0ae267f43769539b4150abf48cbbf",
+  "basePagesCommit": "ff94ce6b489ed168755841aa40324a2b5ca7aa2f",
   "basePageSha256": "bb6a963739113dd93f2f568e7fc3cb92d457e2dd8e1d609897860b31305f0880",
-  "storageNamespace": "tecos-preview-e3389a203389-e153f0ba9a70-78b953b5b230",
+  "storageNamespace": "tecos-preview-4470e86ec6b9-e153f0ba9a70-78b953b5b230",
   "components": {
     "TBUG.SVC": {
       "repository": "jhlagado/tbug",
-      "commit": "e3389a203389c9388aef22adea72e8617056bd8e",
+      "commit": "4470e86ec6b924e6982ad8a5f56e599b8bbbbb9a",
       "path": "dist/TBUG.SVC",
-      "bytes": 10343,
-      "sha256": "3deb5ea830ae5ea75a728d22d2acac9540231fd7329b633c4ba11aa62254e0e3"
+      "bytes": 10322,
+      "sha256": "97c0b230700244bbc5bdf085210b657bff1b371e683650378437410c84c76049"
     },
     "TBUG.HLP": {
       "repository": "jhlagado/tbug",
-      "commit": "e3389a203389c9388aef22adea72e8617056bd8e",
+      "commit": "4470e86ec6b924e6982ad8a5f56e599b8bbbbb9a",
       "path": "dist/TBUG.HLP",
       "bytes": 4224,
       "sha256": "28faf92c8fb95b6f3ca6a3d7890432494bfed5d866466862f2addda5af902b6c"
@@ -35,11 +35,11 @@
       "sha256": "6a4b61549127219c3da318f46906497f32571a41d5a599fa609cf4946b38f305"
     }
   },
-  "starterRecipeSha256": "ac7a0c7b211828d7a5162ce45868d4b7fae777d34cc2fd12a90a576b9de74e54",
+  "starterRecipeSha256": "32b5f6e047ba52dbc17ce045ea1c2426a9205a6b94120f86936c20b01018486c",
   "payloads": {
     "index.html": {
-      "bytes": 728680,
-      "sha256": "1de6c5620a3b113e7b1cb838fff7c1c3f010334bfc56ed6be1e635f12fbc15db"
+      "bytes": 728652,
+      "sha256": "6f75390ae5fef46f891ff812e1d3ba442c049a19c75c7c28497fb6e84ed7b285"
     }
   }
 }
