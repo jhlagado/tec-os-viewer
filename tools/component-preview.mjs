@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Derive a TBUG/TAS preview from the Pages root at three exact commits.
+// Derive a component preview from the Pages root and exact source commits.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -7,10 +7,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const [basePagesCommit, tbugCommit, tasCommit, outputDir, ...extra] = process.argv.slice(2);
+const [basePagesCommit, tbugCommit, tasCommit, outputDir, ...options] = process.argv.slice(2);
 const commitHash = /^[0-9a-f]{40}$/;
-if (extra.length || !outputDir || ![basePagesCommit, tbugCommit, tasCommit].every(commit => commitHash.test(commit))) {
-  console.error('usage: node tools/component-preview.mjs <pages-commit> <tbug-commit> <tas-commit> <new-output-directory>');
+const [tedOption, tedCommit] = options;
+const validOptions = options.length === 0 || (options.length === 2 && tedOption === '--ted' && commitHash.test(tedCommit));
+if (!validOptions || !outputDir || ![basePagesCommit, tbugCommit, tasCommit].every(commit => commitHash.test(commit))) {
+  console.error('usage: node tools/component-preview.mjs <pages-commit> <tbug-commit> <tas-commit> <new-output-directory> [--ted <ted-commit>]');
   process.exit(64);
 }
 
@@ -58,6 +60,7 @@ try {
     ['tbug', tbugCommit, ['TBUG.SVC', 'TBUG.HLP']],
     ['tas', tasCommit, ['TAS.COM']],
   ];
+  if (tedCommit) inputs.push(['ted', tedCommit, ['TED.COM']]);
   for (const [repository, commit, names] of inputs) {
     const readArtifact = openCommit(repository, commit);
     for (const name of names) {
@@ -92,14 +95,15 @@ try {
   html = replaceExactly(html, assetMap, `  const files = ${JSON.stringify(assets)};`, 1);
   html = replaceExactly(html, '<title>Tecos</title>', '<title>Tecos TBUG preview</title>', 1);
   html = replaceExactly(html, '<h1>Tecos ', '<h1>Tecos TBUG preview ', 1);
+  const componentLabels = inputs.map(([repository, commit]) => `${repository.toUpperCase()} <code>${commit.slice(0, 7)}</code>`);
   html = replaceExactly(html, '</h1>', '</h1>\n'
-    + `      <p>Preview card: TBUG <code>${tbugCommit.slice(0, 7)}</code>, TAS <code>${tasCommit.slice(0, 7)}</code>. `
+    + `      <p>Preview card: ${componentLabels.join(', ')}. `
     + 'Try <code>unload</code>, <code>tas sample</code>, then <code>tbug sample</code>. '
     + '<a href="../">Open the standard Viewer</a>.</p>', 1);
 
-  // Pages paths share an origin. A new pair of components starts with its
-  // own card and preferences, while reloads of this pair keep their card.
-  const storageNamespace = `tecos-preview-${tbugCommit.slice(0, 12)}-${tasCommit.slice(0, 12)}`;
+  // Pages paths share an origin. A new set of component commits starts with
+  // its own card and preferences, while reloads of the same set keep them.
+  const storageNamespace = ['tecos-preview', ...inputs.map(([, commit]) => commit.slice(0, 12))].join('-');
   const storageCalls = [...html.matchAll(/indexedDB\.open\(([a-z_$][\w$]*),1\)/gi)];
   assert.equal(storageCalls.length, 1, 'the preview must isolate the Viewer database');
   const [storageCall, databaseName] = storageCalls[0];

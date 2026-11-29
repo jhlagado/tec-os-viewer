@@ -282,6 +282,9 @@ node tools/component-preview.mjs <pages-sha> <tbug-sha> <tas-sha> <new-output-di
 TEST_CHROMIUM=/path/to/chromium node tools/smoke-component-preview.mjs <output-dir>
 ```
 
+Add `--ted <ted-sha>` after the output directory to include TED. The browser
+check then also opens `sample.asm` in TED and exits to the Tecos prompt.
+
 The generator writes `index.html` and `build-info.json` to the output
 directory. It checks the base page's published digest and records the three
 component files' commits, sizes and SHA-256 hashes. After the browser check,

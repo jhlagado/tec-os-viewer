@@ -67,6 +67,16 @@ try {
   const key = name => page.keyboard.press(name, { delay: 150 });
   await prompt();
   await page.focus('#tms');
+  if (info.components['TED.COM']) {
+    await enter('ted sample.asm');
+    await page.waitForFunction(() => {
+      const screen = globalThis.tecos.screen().join('\n');
+      return /SAMPLE\.ASM/.test(screen) && /\bL1\s+C1\b/.test(screen);
+    }, null, { timeout: 15000 });
+    await key('Control+q');
+    await prompt();
+    console.log('TED opened SAMPLE.ASM at line 1 and returned to the prompt');
+  }
   await enter('unload');
   await prompt();
   await enter('tas sample');
