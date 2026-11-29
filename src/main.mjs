@@ -21,8 +21,8 @@ import { createLcdRenderer } from "./lcd.mjs";
 const CPU_HZ = 4_000_000;
 const $ = (id) => document.getElementById(id);
 
-const savedWidth = localStorageGet("tecos.width");
-const savedDisplay = localStorageGet("tecos.display");
+const savedWidth = localStorageGet("tecos-preview-abi6-612ca82a1421.width");
+const savedDisplay = localStorageGet("tecos-preview-abi6-612ca82a1421.display");
 const state = {
   width: ["32", "40", "80"].includes(savedWidth) ? savedWidth : "40",
   display: ["tms", "glcd"].includes(savedDisplay) ? savedDisplay : "tms",
@@ -815,13 +815,13 @@ $("display").value = state.display;
 $("display").addEventListener("change", (e) => {
   const options = { ...choices(), display: e.target.value };
   return powerOn(options)
-    .then(() => { localStorageSet("tecos.display", options.display); (options.display === "tms" ? $("tms") : $("glcd")).focus(); })
+    .then(() => { localStorageSet("tecos-preview-abi6-612ca82a1421.display", options.display); (options.display === "tms" ? $("tms") : $("glcd")).focus(); })
     .catch(notRestarted);
 });
 $("profile").value = state.width;
 $("profile").addEventListener("change", (e) => {
   const options = { ...choices(), width: e.target.value };
-  return powerOn(options).then(() => localStorageSet("tecos.width", options.width)).catch(notRestarted);
+  return powerOn(options).then(() => localStorageSet("tecos-preview-abi6-612ca82a1421.width", options.width)).catch(notRestarted);
 });
 $("reset").addEventListener("click", () => lifecycle(() => {
   reset();

@@ -6,7 +6,7 @@
 // caller can report unsaved data and
 // retry.
 
-const DB = "tecos";
+const DB = "tecos-preview-abi6-612ca82a1421";
 const STORE = "cards";
 const KEY = "current";
 
