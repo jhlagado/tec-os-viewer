@@ -27,7 +27,7 @@ function program({ hardware = false, bios = false } = {}) {
   const bdos = fn => code.push(0x0e, fn, 0xcd, 5, 0);
   de('fcb'); bdos(22); de('data'); bdos(26); de('fcb'); bdos(21);
   const afterWrite = 0x100 + code.length;
-  if (hardware) code.push(0x0e, 0, 0xcd, s.ABICALL & 255, s.ABICALL >> 8);
+  if (hardware) code.push(0x0e, 0, 0xcd, s.TEC_SVC & 255, s.TEC_SVC >> 8);
   const afterHardware = 0x100 + code.length;
   if (bios) code.push(0xcd, (s.RAMBIOS + 6) & 255, (s.RAMBIOS + 6) >> 8);
   const spin = 0x100 + code.length; code.push(0xc3, spin & 255, spin >> 8);

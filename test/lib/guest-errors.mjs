@@ -14,7 +14,7 @@ class Code {
   de(value) { if (typeof value === 'string') this.address(0x11, value); else this.emit(0x11, value & 255, value >> 8); }
   bdos(fn) { this.emit(0x0e, fn, 0xcd, 5, 0); }
   mode(mode) { this.de(mode); this.bdos(45); }
-  info() { this.emit(0x0e, 0, 0xcd, s.ABICALL & 255, s.ABICALL >> 8); }
+  info() { this.emit(0x0e, 0, 0xcd, s.TEC_SVC & 255, s.TEC_SVC >> 8); }
   stop() { this.label('spin'); this.address(0xc3, 'spin'); }
   finish() {
     this.label('fcb'); this.emit(0, ...new TextEncoder().encode('OBSPEND DAT'), ...new Array(24).fill(0));
@@ -73,7 +73,7 @@ export function failureProgram({ warm = false, callback = null } = {}) {
   else {
     c.mode(0); c.info(); c.label('afterPending');
     if (callback) {
-      c.address(0x21, 'table'); c.emit(0x06, 3, 0x0e, 12, 0xcd, s.ABICALL & 255, s.ABICALL >> 8); c.label('afterInstall');
+      c.address(0x21, 'table'); c.emit(0x06, 3, 0x0e, 12, 0xcd, s.TEC_SVC & 255, s.TEC_SVC >> 8); c.label('afterInstall');
       c.emit(0x3a, 3, 0, 0xe6, 0xfc, 0xf6, 3, 0x32, 3, 0);
       c.emit(0x1e, 13); c.bdos(2); c.label('afterDriver');
       c.emit(0x3e, 1); c.address(0x32, 'once'); c.label('beforeRecovery');
@@ -91,7 +91,7 @@ export function metadataProgram() {
 
 export function nestedProgram(index) {
   const c = new Code(); c.de('fcb'); c.bdos(22); c.de('data'); c.bdos(26); c.de('fcb'); c.bdos(21); c.label('afterWrite');
-  c.emit(0x06, 3); c.de(index); c.emit(0x0e, 9, 0xcd, s.ABICALL & 255, s.ABICALL >> 8);
+  c.emit(0x06, 3); c.de(index); c.emit(0x0e, 9, 0xcd, s.TEC_SVC & 255, s.TEC_SVC >> 8);
   c.label('afterNested'); c.stop(); return c.finish();
 }
 

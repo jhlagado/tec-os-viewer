@@ -31,7 +31,7 @@ function putPair(m) {
   m.write(0x2001, 0xc1);
   m.write(0xfe, 0x60);
   m.write(0xff, 0);
-  Object.assign(cpu, { pc: m.sym("ABICALL"), sp: 0xfe, b: 2, c: 7, d: 2, e: 3, h: 0x20, l: 0 });
+  Object.assign(cpu, { pc: m.sym("TEC_SVC"), sp: 0xfe, b: 2, c: 7, d: 2, e: 3, h: 0x20, l: 0 });
   try {
     m.runUntil(() => m.pc === 0x60, 1_000_000, "PUTAT normal and reverse A");
     assert.equal(cpu.a, 0, "PUTAT succeeded");
