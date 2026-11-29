@@ -1,0 +1,38 @@
+{
+  "publication": "component-preview",
+  "viewerCommit": "f4449261687dae3694db937733c0095a0e23bb3f",
+  "firmwareCommit": "2d1e70540f7901a189ee3e493030fc517269bdd1",
+  "basePagesCommit": "b9ec26540c7a8d8aaabf1b1e3edb4b47f5fe200d",
+  "basePageSha256": "a6a8f9613287d36774b90841da803d4403ba4787bb4b3465081fbfd8c7fe7577",
+  "storageNamespace": "tecos-preview-e2261b811bd4-4c3b31fe7302",
+  "components": {
+    "TBUG.SVC": {
+      "repository": "jhlagado/tbug",
+      "commit": "e2261b811bd4c57138779a676756ea84b8fa6de9",
+      "path": "dist/TBUG.SVC",
+      "bytes": 9595,
+      "sha256": "47685d50a4e599c630c6a4443c13371caecc05325e7bd41ce15f55d2da2a42ac"
+    },
+    "TBUG.HLP": {
+      "repository": "jhlagado/tbug",
+      "commit": "e2261b811bd4c57138779a676756ea84b8fa6de9",
+      "path": "dist/TBUG.HLP",
+      "bytes": 3712,
+      "sha256": "8ff84f5ca668d1ca53f786fc71f2ed11e88ebf37736ac13f6c810ae5ca9fdd96"
+    },
+    "TAS.COM": {
+      "repository": "jhlagado/tas",
+      "commit": "4c3b31fe7302090c0c6d76adde074575ec69e8e9",
+      "path": "dist/TAS.COM",
+      "bytes": 11118,
+      "sha256": "857cfefee2961dfc0076063d4ab9f7ae44b9fae7a45527f968137174b82a05fb"
+    }
+  },
+  "starterRecipeSha256": "4fb7fce9c6afc1a66da00e238d4bea7607a50e967d8383d81c3bf7d7a5414f4a",
+  "payloads": {
+    "index.html": {
+      "bytes": 726875,
+      "sha256": "e2a7c0f48364e503bbf5cb92cf746ef4ef3e49f3abfb9bd00d779d1337f51215"
+    }
+  }
+}
