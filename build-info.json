@@ -1,6 +1,6 @@
 {
-  "viewerCommit": "8ca9d52d8f136f1b92310aee921d47ef39b9ddbc",
-  "firmwareCommit": "90ec6e83719c0a2e3b68752c88ef090c9a09c290",
+  "viewerCommit": "feb6ee945a04acaa3c41299ddd207fd1dd2f521d",
+  "firmwareCommit": "e81d174cdfc4633db257e9f8c53600add8b5f916",
   "firmwareRomSha256": "55997dbc8801ea1f35d367038a2bab84502c2fff46cd35342e3ced9079ee3506",
   "publication": "standalone-demo",
   "payloads": {
@@ -13,8 +13,8 @@
       "sha256": "6f0e2a6ac05068c54d7d82d92e437dadab46012bbafe641246bf429d88fb07e9"
     },
     "index.html": {
-      "bytes": 726009,
-      "sha256": "bb6a963739113dd93f2f568e7fc3cb92d457e2dd8e1d609897860b31305f0880"
+      "bytes": 722884,
+      "sha256": "ee0575cdb1f49eba8e230faf324dd2e3c67dccae963924245305d80e4ac12247"
     }
   },
   "defaultColumns": 40,
@@ -102,7 +102,11 @@
       "bdosVector": "AE00h"
     },
     "tbugCommit": "1215559",
-    "tbugHelpCommit": "1215559"
+    "tbugHelpCommit": "1215559",
+    "mon3": {
+      "commit": "9d707e28798176b7cdcd68cf23489c88994e47ba",
+      "sha256": "2ea763cfbc92491d61f0c735714919b3d7944fa245c07bd179e644e0233510c3"
+    }
   },
   "ted": {
     "sessionFiles": [
@@ -131,5 +135,6 @@
   "rom": {
     "used": 16135,
     "free": 249
-  }
+  },
+  "mediaVerification": "Standalone MON3 starter card. The ROM and other card files match the previously qualified payloads."
 }

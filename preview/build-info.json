@@ -33,13 +33,17 @@
     "TBUG.HLP": {
       "commit": "ea75f762917e8f0e6319403dbd305a7fb5c88110",
       "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
+    },
+    "MON3.SVC": {
+      "commit": "9d707e28798176b7cdcd68cf23489c88994e47ba",
+      "sha256": "2ea763cfbc92491d61f0c735714919b3d7944fa245c07bd179e644e0233510c3"
     }
   },
-  "starterRecipeSha256": "249c2e340000b2024e53a6922d0ea0b47a0d12f1a16d580c41bd02309dd12300",
+  "starterRecipeSha256": "59019d6c8fcd5ff2b4aba5555a7b32b4ecf7d5a5e1bbb948560f2578752c9aa3",
   "payloads": {
     "index.html": {
-      "bytes": 729219,
-      "sha256": "c9a6a2a67773fffd2d57f3ef7982949eb04a2a50e85658f92ae5e30cdf903003"
+      "bytes": 726101,
+      "sha256": "38d72beba21b8a692e411b3d674aa92794ef91c2e1cbe42936cd0dafe7d11394"
     },
     "tbug-glyphs.png": {
       "bytes": 1549,
