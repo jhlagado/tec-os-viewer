@@ -1,7 +1,7 @@
 // Check the page card's palette
 // and glyphs through the viewer decoder.
-// Use ABI 5 PUTAT for normal and reverse
-// cells. These are emulator checks.
+// Write normal and reverse cells through
+// the VDP ports. These are emulator checks.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -20,21 +20,24 @@ async function boot(width) {
 
 /**
  * Write two cells at row 2, column 3
- * through ABI 5 PUTAT. Restore the
+ * straight to the PICO9918's name table
+ * through VDPCTL (BFh) and VDPDAT (BEh):
+ * ABI 6.2 retired PUTAT. Restore the
  * command processor's CPU registers.
  */
-function putPair(m) {
+function putPair(m, width) {
   const cpu = m.cpu.cpu;
   const saved = Object.fromEntries(["a", "b", "c", "d", "e", "h", "l", "sp", "pc"].map((r) => [r, cpu[r]]));
   const flags = { ...cpu.flags };
-  m.write(0x2000, 0x41);
-  m.write(0x2001, 0xc1);
-  m.write(0xfe, 0x60);
-  m.write(0xff, 0);
-  Object.assign(cpu, { pc: m.sym("TEC_SVC"), sp: 0xfe, b: 2, c: 7, d: 2, e: 3, h: 0x20, l: 0 });
+  const r = m.tec1g.state.display.tms9918.stateSnapshot().registers;
+  const names = width === 80 ? (r[2] & 0x0c) << 10 : (r[2] & 0x0f) * 0x400;
+  const at = names + 2 * width + 3;
+  const code = [0x3e, at & 0xff, 0xd3, 0xbf, 0x3e, 0x40 | (at >> 8), 0xd3, 0xbf,
+    0x3e, 0x41, 0xd3, 0xbe, 0x3e, 0xc1, 0xd3, 0xbe, 0xc3, 0x60, 0x00];
+  code.forEach((b, i) => m.write(0x2000 + i, b));
+  Object.assign(cpu, { pc: 0x2000, sp: 0xfe });
   try {
-    m.runUntil(() => m.pc === 0x60, 1_000_000, "PUTAT normal and reverse A");
-    assert.equal(cpu.a, 0, "PUTAT succeeded");
+    m.runUntil(() => m.pc === 0x60, 1_000_000, "normal and reverse A written");
   } finally {
     Object.assign(cpu, saved, { flags });
   }
@@ -42,7 +45,7 @@ function putPair(m) {
 
 function checkConsole(m, width, t) {
   assert.equal(m.read(m.sym("VWID")), width, "the ROM's width");
-  putPair(m);
+  putPair(m, width);
   const snapshot = m.tec1g.state.display.tms9918.stateSnapshot();
   const { registers: r, vram: v } = snapshot;
   assert.equal(r[7], 0x31, "register 7 selects light green (3) on black (1)");
