@@ -13,6 +13,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { STORAGE } from "../src/store.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = resolve(ROOT, "dist");
@@ -23,9 +24,6 @@ const build = JSON.parse(readFileSync(resolve(DIST, "build.json"), "utf8"));
 const page = readFileSync(resolve(DIST, "tec-os-viewer.html"));
 const rom = readFileSync(resolve(DIST, "roms/tecos.rom"));
 const recipe = readFileSync(resolve(DIST, "starter.recipe.json"));
-const store = readFileSync(resolve(ROOT, "src/store.mjs"), "utf8");
-const namespace = /const DB = "([^"]+)"/.exec(store)?.[1];
-if (!namespace) throw new Error("src/store.mjs names no database");
 const inputs = JSON.parse(readFileSync(resolve(ROOT, "tec-os/test/inputs.json"), "utf8")).inputs;
 
 // The card's programs from other repositories, as the published Preview
@@ -47,7 +45,7 @@ const info = {
   firmwareAbi: rom[6],
   firmwareAbiMinor: rom[7],
   firmwareSha256: sha(rom),
-  storageNamespace: namespace,
+  storageNamespace: STORAGE,
   components,
   starterRecipeSha256: sha(recipe),
   payloads: { "index.html": { bytes: page.length, sha256: sha(page) } },
