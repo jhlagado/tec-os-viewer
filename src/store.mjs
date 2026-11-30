@@ -9,7 +9,8 @@
 // The Preview's database, and the prefix of its localStorage keys in
 // main.mjs. The published Preview has used this name since gh-pages
 // 9459671; changing it would orphan the cards users saved there.
-const DB = "tecos-preview-abi6-57cdf45a1421";
+export const STORAGE = "tecos-preview-abi6-57cdf45a1421";
+const DB = STORAGE;
 const STORE = "cards";
 const KEY = "current";
 

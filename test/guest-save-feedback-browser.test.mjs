@@ -10,6 +10,7 @@ import { fromTecos } from './lib/root.mjs';
 import { program } from './lib/guest-probe.mjs';
 import { parseContainer, findVolume, volumePayload } from '../tec-os/tools/lib/container.mjs';
 import { CpmVolume } from '../tec-os/tools/lib/cpmfs.mjs';
+import { STORAGE } from '../src/store.mjs';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 async function downloadImage(page) {
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('#saveimg')]);
@@ -17,8 +18,8 @@ async function downloadImage(page) {
   return new Uint8Array(readFileSync(await download.path()));
 }
 async function storedSummary(page, block) {
-  return page.evaluate(block => new Promise((resolve, reject) => {
-    const request = indexedDB.open('tecos', 1);
+  return page.evaluate(([block, name]) => new Promise((resolve, reject) => {
+    const request = indexedDB.open(name, 1);
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
       const db = request.result, transaction = db.transaction('cards'), get = transaction.objectStore('cards').get('current');
@@ -34,7 +35,7 @@ async function storedSummary(page, block) {
       };
       transaction.onabort = () => reject(transaction.error);
     };
-  }), block);
+  }), [block, STORAGE]);
 }
 
 test('a paused guest has pending data while its already stored card remains saved and downloadable', { timeout: 120_000 }, async t => {

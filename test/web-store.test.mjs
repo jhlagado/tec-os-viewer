@@ -16,6 +16,7 @@ import { runInNewContext } from "node:vm";
 import { ROOT, fromTecos } from "./lib/root.mjs";
 import { pageHarness, gate, tick } from "./lib/lifecycle-page.mjs";
 import { serve } from "./lib/serve.mjs";
+import { STORAGE } from "../src/store.mjs";
 
 let closes = 0;
 /**
@@ -112,14 +113,15 @@ test("the page keeps a card it couldn't save unsaved, says so, and saves it once
   await page.evaluate(() => (window.failSaves = false));
   await page.waitForFunction(() => !/not saved|keeps failing/.test(document.getElementById("browserstatus").textContent), null, { timeout: 30_000 });
   const stored = await page.evaluate(
-    () =>
+    (name) =>
       new Promise((ok) => {
-        const r = indexedDB.open("tecos", 1);
+        const r = indexedDB.open(name, 1);
         r.onsuccess = () => {
           const get = r.result.transaction("cards").objectStore("cards").get("current");
           get.onsuccess = () => ok(get.result ? get.result.byteLength : 0);
         };
       }),
+    STORAGE,
   );
   assert.ok(stored > 0, "the card saved once storage worked");
   assert.deepEqual(errors, []);
@@ -179,22 +181,22 @@ test("a saved card that won't read, or won't parse, is left as it is: the page r
   t.after(() => browser.close());
   const url = `http://127.0.0.1:${server.address().port}/`;
   const MARK = [7, 7, 7, 1, 2, 3];
-  const record = (page) => page.evaluate(() => new Promise((ok) => {
-    const r = indexedDB.open("tecos", 1);
+  const record = (page) => page.evaluate((name) => new Promise((ok) => {
+    const r = indexedDB.open(name, 1);
     r.onsuccess = () => {
       const get = r.result.transaction("cards").objectStore("cards").get("current");
       get.onsuccess = () => ok(get.result ? Array.from(new Uint8Array(get.result)).slice(0, 6) : null);
     };
-  }));
-  const plant = (page, bytes) => page.evaluate((b) => new Promise((ok) => {
-    const r = indexedDB.open("tecos", 1);
+  }), STORAGE);
+  const plant = (page, bytes) => page.evaluate(([b, name]) => new Promise((ok) => {
+    const r = indexedDB.open(name, 1);
     r.onupgradeneeded = () => r.result.createObjectStore("cards");
     r.onsuccess = () => {
       const tx = r.result.transaction("cards", "readwrite");
       tx.objectStore("cards").put(new Uint8Array(b).buffer, "current");
       tx.oncomplete = ok;
     };
-  }), bytes);
+  }), [bytes, STORAGE]);
   const context = await browser.newContext();
   for (const kind of ["read", "parse"]) {
     // Close the planting page before the

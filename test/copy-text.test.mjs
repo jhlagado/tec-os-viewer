@@ -16,6 +16,7 @@ import { CpmVolume } from "../tec-os/tools/lib/cpmfs.mjs";
 import { card, web } from "./lib/page.mjs";
 import { ROOT, fromTecos } from "./lib/root.mjs";
 import { open, serve } from "./lib/serve.mjs";
+import { STORAGE } from "../src/store.mjs";
 
 const SOURCE = "; SNAKE0.Z80\n        ORG  0100H\nSTART:  LD   C,9\n        LD   DE,MSG\n        CALL 5\n        RET\nMSG:    DB   \"SNAKE$\"\n";
 
@@ -23,8 +24,8 @@ const SOURCE = "; SNAKE0.Z80\n        ORG  0100H\nSTART:  LD   C,9\n        LD  
 async function storedCard(page) {
   const [download, snapshot] = await Promise.all([
     page.waitForEvent("download"),
-    page.evaluate(() => new Promise((ok, no) => {
-      const request = indexedDB.open("tecos", 1);
+    page.evaluate((name) => new Promise((ok, no) => {
+      const request = indexedDB.open(name, 1);
       request.onerror = () => no(request.error);
       request.onsuccess = () => {
         const db = request.result;
@@ -47,7 +48,7 @@ async function storedCard(page) {
           finally { db.close(); }
         };
       };
-    })),
+    }), STORAGE),
   ]);
   try {
     assert.equal(download.suggestedFilename(), "stored-card.img");

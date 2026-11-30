@@ -25,6 +25,7 @@ import { cardProblem } from "../../tec-os/host/card.mjs";
 import { card, prepareCard, web } from "./page.mjs";
 import { ROOT, fromTecos } from "./root.mjs";
 import { open as openPage, serve } from "./serve.mjs";
+import { STORAGE } from "../../src/store.mjs";
 
 // Reuse the seeded tab for a fresh app document. The shared helper keeps
 // native storage completion, route removal and supplied setup in order.
@@ -101,9 +102,9 @@ async function preShellCard() {
 /** Hash the stored card with SHA-256. */
 const storedSha = (page) =>
   page.evaluate(
-    () =>
+    (name) =>
       new Promise((ok) => {
-        const r = indexedDB.open("tecos", 1);
+        const r = indexedDB.open(name, 1);
         r.onsuccess = () => {
           const get = r.result.transaction("cards").objectStore("cards").get("current");
           get.onsuccess = async () => {
@@ -113,6 +114,7 @@ const storedSha = (page) =>
           };
         };
       }),
+    STORAGE,
   );
 
 export async function legacyCardUpgrade(t) {

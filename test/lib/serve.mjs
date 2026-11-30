@@ -6,6 +6,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { ROOT } from "./root.mjs";
+import { STORAGE } from "../../src/store.mjs";
 
 const DIST = resolve(ROOT, "dist");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
@@ -61,12 +62,12 @@ export async function open(browser, url, image, display, width, { setup, reuseSe
   const planter = await context.newPage();
   await planter.goto(`${url}__test_setup__`); // Set the origin without running the app.
   await planter.evaluate(
-    async ([display, width]) => {
-      localStorage.setItem("tecos.display", display);
-      localStorage.setItem("tecos.width", width);
+    async ([display, width, name]) => {
+      localStorage.setItem(`${name}.display`, display);
+      localStorage.setItem(`${name}.width`, width);
       const bytes = await fetch("planted.img").then((r) => r.arrayBuffer());
       await new Promise((ok) => {
-        const r = indexedDB.open("tecos", 1);
+        const r = indexedDB.open(name, 1);
         r.onupgradeneeded = () => r.result.createObjectStore("cards");
         r.onsuccess = () => {
           const tx = r.result.transaction("cards", "readwrite");
@@ -75,7 +76,7 @@ export async function open(browser, url, image, display, width, { setup, reuseSe
         };
       });
     },
-    [display, width],
+    [display, width, STORAGE],
   );
   if (reuseSetupPage) {
     if (!serverSeed) await context.unroute(plantedUrl, plant);

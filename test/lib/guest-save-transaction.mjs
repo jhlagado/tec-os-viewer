@@ -9,6 +9,7 @@ import { open, serve } from './serve.mjs';
 import { fromTecos } from './root.mjs';
 import { createContainer, parseContainer, findVolume, volumePayload } from '../../tec-os/tools/lib/container.mjs';
 import { CpmVolume } from '../../tec-os/tools/lib/cpmfs.mjs';
+import { STORAGE } from '../../src/store.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const costBytes = readFileSync(new URL('../fixtures/viewer-feedback-cost.json', import.meta.url));
@@ -111,8 +112,8 @@ async function downloadImage(page) {
   return new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 }
 async function storedSummary(page, block, measureCopies = false) {
-  return page.evaluate(({ block, measureCopies }) => new Promise((resolve, reject) => {
-    const request = indexedDB.open('tecos', 1); request.onerror = () => reject(request.error);
+  return page.evaluate(({ block, measureCopies, name }) => new Promise((resolve, reject) => {
+    const request = indexedDB.open(name, 1); request.onerror = () => reject(request.error);
     request.onsuccess = () => {
       const db = request.result, tx = db.transaction('cards'), get = tx.objectStore('cards').get('current');
       get.onerror = () => reject(get.error); tx.onabort = () => reject(tx.error);
@@ -132,7 +133,7 @@ async function storedSummary(page, block, measureCopies = false) {
         finally { db.close(); }
       };
     };
-  }), { block, measureCopies });
+  }), { block, measureCopies, name: STORAGE });
 }
 function recorder(name, page, browser, errors, program, pageBuild, imageBytes, allocation, block) {
   const facts = [], images = [], dir = process.env.TEST_EVIDENCE_DIR;

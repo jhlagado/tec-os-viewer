@@ -8,6 +8,7 @@ import { prepareCard } from "../tec-os/host/card.mjs";
 import { createContainer, parseContainer, volumePayload } from "../tec-os/tools/lib/container.mjs";
 import { pageHarness } from "./lib/lifecycle-page.mjs";
 import { CpmVolume } from "../tec-os/tools/lib/cpmfs.mjs";
+import { STORAGE } from "../src/store.mjs";
 
 const source = readFileSync(new URL("../src/main.mjs", import.meta.url), "utf8");
 
@@ -16,8 +17,8 @@ function startup(code = source, saved = null, {
 } = {}) {
   const reads = [], writes = [];
   const stored = new Map();
-  if (saved !== null) stored.set("tecos.width", saved);
-  if (savedDisplay !== null) stored.set("tecos.display", savedDisplay);
+  if (saved !== null) stored.set(`${STORAGE}.width`, saved);
+  if (savedDisplay !== null) stored.set(`${STORAGE}.display`, savedDisplay);
   const context = {
     localStorage: {
       getItem(key) {
@@ -37,8 +38,8 @@ function startup(code = source, saved = null, {
   const end = code.indexOf("async function fetchBytes(", start);
   assert.ok(marker >= 0 && start > marker && end > start, "page initialization boundaries");
   runInNewContext(`${code.slice(start, end)}\nthis.state = state;`, context);
-  assert.equal(reads.filter((key) => key === "tecos.width").length, 1, "read the stored width once");
-  assert.equal(reads.filter((key) => key === "tecos.display").length, 1, "read the stored display once");
+  assert.equal(reads.filter((key) => key === `${STORAGE}.width`).length, 1, "read the stored width once");
+  assert.equal(reads.filter((key) => key === `${STORAGE}.display`).length, 1, "read the stored display once");
   return { context, state: context.state, writes, stored };
 }
 
@@ -82,9 +83,9 @@ test("the real width handler persists each choice and prepares the card even whe
       await page.handlers.profile({ target: { value: width } });
       assert.equal(page.state.width, width);
       assert.equal(Buffer.from(a.read("STARTUP.CMD", { text: true })).toString("latin1"), `CON PICO ${width}\nUSER 0\n`);
-      assert.equal(stored.get("tecos.width"), writeFails ? undefined : width);
+      assert.equal(stored.get(`${STORAGE}.width`), writeFails ? undefined : width);
     }
-    assert.deepEqual(writes, [["tecos.width", "32"], ["tecos.width", "80"], ["tecos.width", "40"]]);
+    assert.deepEqual(writes, [[`${STORAGE}.width`, "32"], [`${STORAGE}.width`, "80"], [`${STORAGE}.width`, "40"]]);
     assert.deepEqual(page.messages, Array(4).fill("\n[power on]\n"));
   }
 });
@@ -123,7 +124,7 @@ test("missing or invalid saved displays start with the PICO9918 selector", () =>
     expectDisplay(page, "tms");
     expectWidth(page, "40");
     assert.deepEqual(page.writes, [], "startup does not rewrite stored preferences");
-    assert.equal(page.stored.get("tecos.display"), savedDisplay ?? undefined);
+    assert.equal(page.stored.get(`${STORAGE}.display`), savedDisplay ?? undefined);
   }
 });
 
@@ -143,8 +144,8 @@ test("unavailable preference storage uses PICO9918 and 40 columns", () => {
   expectDisplay(page, "tms");
   expectWidth(page, "40");
   assert.deepEqual(page.writes, []);
-  assert.equal(page.stored.get("tecos.display"), "glcd");
-  assert.equal(page.stored.get("tecos.width"), "80");
+  assert.equal(page.stored.get(`${STORAGE}.display`), "glcd");
+  assert.equal(page.stored.get(`${STORAGE}.width`), "80");
 });
 
 test("an unsupported saved display fails the same startup assertion without validation", () => {
