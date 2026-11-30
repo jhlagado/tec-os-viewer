@@ -12,7 +12,7 @@
 // pinned sibling checkout, else it is
 // fetched; see Tecos's README.
 // A build needs read access to
-// jhlagado/tec-os and to the inputs'
+// jhlagado/tecos and to the inputs'
 // repositories, jhlagado/tas,
 // jhlagado/ted, jhlagado/baza,
 // jhlagado/tbug and

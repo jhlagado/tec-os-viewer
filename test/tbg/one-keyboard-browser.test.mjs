@@ -44,12 +44,12 @@ test("one arrow typed with the screen focused moves TBUG's Code selection once",
   const { page, errors, lcd } = await stopped(t);
   await page.focus("#tms"); // The screen, not the LCD.
   await page.keyboard.press("c", { delay: 100 }); // Code.
-  await page.waitForFunction(() => document.getElementById("lcd").textContent.includes(">→0100 NOP"), null, { timeout: 15000 });
+  await page.waitForFunction(() => document.getElementById("lcd").textContent.includes("0100>NOP"), null, { timeout: 15000 });
   await page.waitForTimeout(1200); // The title goes.
   await page.keyboard.press("ArrowDown", { delay: 100 });
   await page.waitForTimeout(3000); // Long enough for a key left down to run on.
   const text = await lcd();
-  assert.match(text, /> 0101 NOP/, `one row down: ${JSON.stringify(text)}`);
+  assert.match(text, /0101>NOP/, `one row down: ${JSON.stringify(text)}`);
   assert.deepEqual(errors, []);
 });
 

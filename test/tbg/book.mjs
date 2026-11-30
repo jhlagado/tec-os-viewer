@@ -1,4 +1,4 @@
-// The TBUG book's examples. The book is jhlagado/tec-os-books, outside
+// The TBUG book's examples. The book is jhlagado/tecos-books, outside
 // this repository, so its STEP.ASM is kept here as the book prints it:
 // step.asm is the first asm block of content/tbug/02-watch-the-stack.md at
 // tec-os-books 1896e6e. When the book's listing changes, copy it again.

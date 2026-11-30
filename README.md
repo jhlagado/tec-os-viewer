@@ -2,9 +2,9 @@
 
 A TEC-1G running Tecos in a web page, with the cards and recipes that load it: the demo system for Tecos and its programs.
 
-[Open the live demo](https://jhlagado.github.io/tec-os-viewer/).
+[Open the live demo](https://jhlagado.github.io/tecos-viewer/).
 GitHub Pages serves the standalone build from the `gh-pages` branch. Its
-[build details](https://jhlagado.github.io/tec-os-viewer/build-info.json) identify
+[build details](https://jhlagado.github.io/tecos-viewer/build-info.json) identify
 the Viewer source and firmware pin. Changes to `main` need a new demo build
 before they appear on that site.
 
@@ -60,7 +60,7 @@ and the drive's free space (`DIR /W` is the ROM's wide listing), the
 several commands, joined by `!` (always go on) or ` &` (go on if the last one
 succeeded). The ROM's own prompt provides `CD`, `DIR`, `ERA`, `REN`,
 `TYPE`, `CON` and `UNLOAD`; Tecos's
-[docs/shell.md](https://github.com/jhlagado/tec-os/blob/0ceac781c1fc/docs/shell.md)
+[docs/shell.md](https://github.com/jhlagado/tecos/blob/0ceac781c1fc/docs/shell.md)
 has the rest. The shell's eleven pages leave 43,776 bytes of TPA
 with three drives (the word at `0006h` is `AC00h`), seven pages more than the
 eighteen-page shell left. `DIR`, `COPY` and `SERVICES` live in an overlay the
@@ -174,14 +174,14 @@ from it and holds no copy of them. The viewer installs nothing of its own: the r
 `tec-os/node_modules`, which `npm run tecos` installs. `pins.json` holds the SHA-256 of the ROM, of each file on the card and of the starter recipe's canonical form,
 as Tecos's build at the pin gives them.
 
-`npm run tecos` needs read access to seven repositories: jhlagado/tec-os, the `tec-os` submodule, at the pin, and the six its
+`npm run tecos` needs read access to seven repositories: jhlagado/tecos, the `tec-os` submodule, at the pin, and the six its
 inputs come from, at the commits Tecos's `test/inputs.json` pins: jhlagado/tas (`e153f0b` for `TAS.COM` and the runner),
 jhlagado/ted (`716ce03` for `TED.COM`), jhlagado/baza (`5ddbc30` for the compiler, the runtime and `BAZ.COM`, `7beac04` for
 BOUNCE), jhlagado/tbug (`8062628` for `TBUG.SVC` and `TBUG.HLP`, its Preview build), jhlagado/tecos-mon3 (`332379b` for
-`MON3.SVC` and `MRUN.COM`) and jhlagado/debug80-tec1g-mon3 (`000c052`, MON-3's ROM and sources). Without that access, supply the inputs in `tec-os/.inputs/`, or use the [live demo](https://jhlagado.github.io/tec-os-viewer/).
+`MON3.SVC` and `MRUN.COM`) and jhlagado/debug80-tec1g-mon3 (`000c052`, MON-3's ROM and sources). Without that access, supply the inputs in `tec-os/.inputs/`, or use the [live demo](https://jhlagado.github.io/tecos-viewer/).
 
 ```
-git clone --recurse-submodules https://github.com/jhlagado/tec-os-viewer.git
+git clone --recurse-submodules https://github.com/jhlagado/tecos-viewer.git
 npm run page
 npm start
 ```

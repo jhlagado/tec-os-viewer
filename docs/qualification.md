@@ -224,7 +224,7 @@ clean final source, with unchanged bound inputs, all authored cases passing
 and no filters/skips. The standalone build must match that source and firmware
 before publication. Exact run counts, component pins, payload hashes and
 publication results are retained in Origo and in the public demo's
-[build details](https://jhlagado.github.io/tec-os-viewer/build-info.json).
+[build details](https://jhlagado.github.io/tecos-viewer/build-info.json).
 Earlier semantic/cost observations are not retroactively treated as registered
 gate passes. This is emulator/browser qualification; physical-board testing
 and an application's unclosed work remain outside its durability claims.
@@ -254,7 +254,7 @@ It remains a failed run. The successful pair uses an owned, byte-identical
 dependency copy and records resolved paths as well as content hashes. Origo
 retains the failed attempt, both passing runs, runtime inputs and independent
 reviews. The public demo's
-[build details](https://jhlagado.github.io/tec-os-viewer/build-info.json)
+[build details](https://jhlagado.github.io/tecos-viewer/build-info.json)
 identify its actual published Viewer commit and firmware pin; source and
 qualification records alone do not update that page.
 
@@ -274,7 +274,7 @@ Starter revision 16 contains sixteen files. The new files are the author-refined
 original BASIC game's CAVBASIC.BAS, CAVBASIC.COM and CAVERNS.TXT. BAZA compiler
 and runtime are pinned at `8578fe5`; executable size is 39,680 bytes. All exact
 ROM, recipe and file identities are in
-[`pins.json` at the original Viewer checkpoint](https://github.com/jhlagado/tec-os-viewer/blob/0b36cbeaa501389e5c01fd7ad518019c60809aea/pins.json).
+[`pins.json` at the original Viewer checkpoint](https://github.com/jhlagado/tecos-viewer/blob/0b36cbeaa501389e5c01fd7ad518019c60809aea/pins.json).
 
 The upstream source and integration branches are published. The firmware test
 `test/caverns-ted.test.mjs` qualifies the exact edit/save/build/run/reopen cycle;
@@ -812,7 +812,7 @@ normalized module is 155,011 bytes, 15 under the 155,026-byte bound, as
 runs at `6d2cb08` pass 238 of 238 across 40 files (peaks 733 and 759 MB), and
 `test/tbg` passes 4 of 4 after each (peaks 608 and 617 MB).
 
-**TEC-OS a738e2d.** TEC-OS `a738e2d` moves the books to jhlagado/tec-os-books,
+**TEC-OS a738e2d.** TEC-OS `a738e2d` moves the books to jhlagado/tecos-books,
 gives `tools/capture.mjs` `@fn` and `@arrow`, and has its host model type
 01h, 02h and 07h on the matrix as Ctrl with A, B and G rather than the Ctrl,
 Fn and Caps Lock keys; 03h to 06h stay the arrow keys. The ROM, the card, the

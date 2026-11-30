@@ -26,7 +26,7 @@ test("TBUG's Code, stepping and help keys work on the standard card", { timeout:
     .catch(async (e) => { throw new Error(`waiting for ${JSON.stringify(s)}; LCD: ${JSON.stringify(await text())}`, { cause: e }); });
   const prompt = () => page.waitForFunction(() => /^A(:[A-Z0-9]+)?>\s*$/.test(globalThis.tecos?.screen().filter((l) => l.trim()).at(-1) ?? ""), null, { timeout: 15000 });
   /** Wait for a first stop at 0100h: Registers or Code, whichever TBUG shows first. */
-  const entry = () => page.waitForFunction(() => /PC 0100|→0100/.test(document.getElementById("lcd").textContent), null, { timeout: 15000 });
+  const entry = () => page.waitForFunction(() => /PC[ >]0100|0100>/.test(document.getElementById("lcd").textContent), null, { timeout: 15000 });
   const key = async (name) => {
     await page.keyboard.press(name, { delay: 100 });
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -45,29 +45,29 @@ test("TBUG's Code, stepping and help keys work on the standard card", { timeout:
   await entry(); // The first stop.
   await page.locator("#lcd").click();
   await key("c"); // Code, whichever view the first stop shows.
-  await lcd(">→0100 CALL 0110");
+  await lcd("0100>CALL $+16");
   await key("Enter"); // Enter follows the call.
-  await lcd("> 0110 RET");
+  await lcd("0110>RET");
   await key("Escape");
-  await lcd(">→0100 CALL 0110");
+  await lcd("0100>CALL $+16");
   await key("g");
   await lcd("Go to addr: _");
   for (const ch of "107") await key(ch);
   await key("Enter");
-  await lcd("> 0107 CALL Z,0110");
+  await lcd("0107>CALL Z,$+9");
   await key("F5"); // F5 runs to the selected line.
-  await lcd(">→0107 CALL Z,0110");
+  await lcd("0107>CALL Z,$+9");
   await key("F7"); // F7: over the taken call.
-  await lcd(">→010A LD C,0C");
+  await lcd("010A>LD C,0C");
   await key("r"); // Registers.
-  await lcd("PC 010A");
+  await lcd("PC>010A");
   await key("F1"); // F1, Fn+1: help.
-  await lcd("REGISTERS   HELP 1/5");
-  for (let i = 0; i < 3; i += 1) await key("ArrowRight");
-  await lcd("RUNNING     HELP 4/5");
+  await lcd("REGISTERS   HELP 1/6");
+  for (let i = 0; i < 4; i += 1) await key("ArrowRight");
+  await lcd("RUNNING     HELP 5/6");
   await lcd("Ctrl+Esc held breaks"); // The page's rows, once drawn.
   await key("Escape");
-  await lcd("PC 010A");
+  await lcd("PC>010A");
   await keyThen("q"); // Q asks first.
   await lcd("Quit TBUG? Y/N");
   await key("y");
@@ -77,11 +77,11 @@ test("TBUG's Code, stepping and help keys work on the standard card", { timeout:
   await entry();
   await page.locator("#lcd").click();
   await key("r"); // Registers.
-  await lcd("PC 0100");
+  await lcd("PC>0100");
   for (let i = 0; i < 5; i += 1) await key("F8");
-  await lcd("PC 0106");
+  await lcd("PC>0106");
   await key("F6"); // F6: step out, past the recursion.
   await lcd("Steps 0004");
-  await lcd("PC 010B");
+  await lcd("PC>010B");
   assert.deepEqual(errors, []);
 });
