@@ -8,8 +8,8 @@ GitHub Pages serves the standalone build from the `gh-pages` branch. Its
 the Viewer source and firmware pin. Changes to `main` need a new demo build
 before they appear on that site.
 
-The starter card includes Tutankhamen's Snake. At the Tecos prompt,
-enter `MON3` (or `MON3.SVC`), then `LOAD SNAKE9.BIN` and `GO` at `MON3>`.
+The starter card includes Tutankhamen's Snake and the standalone `MON3.SVC`.
+Running the MON-3 examples from Tecos needs a compatible runner.
 The page has one keyboard, as the TEC-1G has one matrix: arrow keys reach the
 matrix keyboard from anywhere on the page but the serial pane and its controls.
 Page Up, Page Down, Home and End reach the machine as Fn with an arrow (on a
@@ -28,13 +28,13 @@ The **Columns** selector provides all three choices. Changing Columns or Display
 restarts the machine and restores the card's default drives and startup. Missing, invalid or
 unavailable saved preferences use 40 columns.
 
-The firmware pin is Tecos `90ec6e8`, with every program on the card saying Tecos, whose banner says "Tecos 0.1 for TEC-1G", with TBUG from tbug `1215559` (`tbug NAME`, F1 for help, the Labels view, no key repeats, the first stop in Code), a bare service name read from A: as a COM is, BOUNCE titled BAZ BASIC, BAZC, the BASIC compiler under its new name, `TAS.COM` on every A: volume, the CCP's own pager, 96-byte line history, `CLS` and the prompt `A:SYSTEM>` naming the drive's volume, with or without the shell (ABI 5.6, `TNPAGE` and `TNPRMPT`), Shift-Tab as back-tab, with the packed ROM font (glyphs through service 17), services claiming RST 7 alone,
+The firmware pin is Tecos `e81d174c`, with every program on the card saying Tecos, whose banner says "Tecos 0.1 for TEC-1G", with TBUG from tbug `1215559` (`tbug NAME`, F1 for help, the Labels view, no key repeats, the first stop in Code), a bare service name read from A: as a COM is, BOUNCE titled BAZ BASIC, BAZC, the BASIC compiler under its new name, `TAS.COM` on every A: volume, the CCP's own pager, 96-byte line history, `CLS` and the prompt `A:SYSTEM>` naming the drive's volume, with or without the shell (ABI 5.6, `TNPAGE` and `TNPRMPT`), Shift-Tab as back-tab, with the packed ROM font (glyphs through service 17), services claiming RST 7 alone,
 the COM launch vector `COMVEC`, the ROM's name parser exported as `TNPARSE` (ABI 5.4) and F1-F10 on Fn with a digit key, Page Up, Page Down, Home and End on Fn with an arrow and Shift with an arrow sent as xterm sends it, with the five-volume starter card (SYSTEM, ASM,
 BASIC, MON3 and GAMES on A:, WORK on B:, a spare C:) and TBUG from tbug `1215559`, with its symbols built in, which builds with
 TAS alone, on the release 1 candidate with BASIC: the Compact font, a cold
 40-column console, the squeezed ROM with a small CCP and three drives,
-`SHELL.SVC`, the resident shell, in 9 pages, `MON3.SVC` for MON-3's programs,
-in 19 pages, TED from TED `b2f98bc`, with F9 to build and F5 to run, which keeps its session in `TED.SES`, `TED.ERR` and `TED.PRJ` and its document on the card for files up to 65,535 bytes, TAS from TAS `f1e4dbc`,
+`SHELL.SVC`, the resident shell, in 9 pages, `MON3.SVC`, the standalone compatibility service,
+in 12 pages, TED from TED `b2f98bc`, with F9 to build and F5 to run, which keeps its session in `TED.SES`, `TED.ERR` and `TED.PRJ` and its document on the card for files up to 65,535 bytes, TAS from TAS `f1e4dbc`,
 which takes several statements on a line and writes Intel HEX, and BAZC, the compiler, from Baza `3f31488` with its runtime from the same commit
 and `BOUNCE.BAS` from Baza `7beac04`, BAZ, the BASIC interpreter, from Baza `3f31488`, with the card's `BOUNCE.BAS` and
 `TIMES.BAS` in the BASIC style, and the Compact font's notices shipped beside
@@ -73,15 +73,11 @@ and run a first program. After `CD A:BASIC`, `BAZC TIMES` and `TIMES` build one 
 BOUNCE` and `BOUNCE` a sprite game on the PICO9918: tap W, A, S and D or the
 arrow keys to steer, Q to quit. BAZC shows a spinner while it compiles. In
 `TED TIMES.BAS`, F5 runs it under BAZ and comes back to TED; F9 builds it.
-GAMES has `CAVERNS` and `BOUNCE` ready to run. Build the source-only example with `TAS HELLO3 HELLO3.BIN` first.
-`MON3.SVC` gives `MON3>`, where `LOAD HELLO3.BIN` and `GO` run `HELLO3`, a
-MON-3 program that writes four lines on the LCD and counts on the digits; on
-the page, Esc on the matrix keyboard returns to `MON3>` (on the board, AD on
-its keypad does too), and `EXIT` to `A:SYSTEM>`. `TAS HELLO3 HELLO3.HEX`
-writes the program as Intel HEX instead, which `LOAD HELLO3.HEX` takes. `MON3.SVC`'s
-loader passes over a HEX file's start-address record (type 05h), which TAS
-doesn't write, and a bare `GO` starts at the lowest address loaded; while a
-write is still pending `GO` prints `?` and starts nothing.
+GAMES has `CAVERNS` and `BOUNCE` ready to run. Build the source-only MON-3
+example with `TAS HELLO3 HELLO3.BIN`, or use `TAS HELLO3 HELLO3.HEX` for
+Intel HEX. Install `MON3.SVC` at the Tecos prompt before using a compatible
+runner. The service and its client interface live in
+[tecos-mon3](https://github.com/jhlagado/tecos-mon3).
 
 ## BASIC Caverns
 

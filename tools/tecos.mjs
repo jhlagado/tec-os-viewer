@@ -46,7 +46,7 @@ const sha = (path) => createHash("sha256").update(readFileSync(path)).digest("he
  */
 export function problems() {
   const found = [];
-  const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" }).trimEnd();
+  const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trimEnd();
   const pinned = git(ROOT, "rev-parse", "HEAD:tec-os");
   const checked = git(TECOS, "rev-parse", "HEAD");
   if (pinned !== checked) found.push(`tec-os is checked out at ${checked}, not the viewer's pin ${pinned}`);

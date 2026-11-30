@@ -55,7 +55,7 @@ export const bundleOptions = {
   logLevel: "warning",
 };
 
-const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" }).trim();
+const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 
 /** Each repository's full commit and whether its tracked tree is clean. */
 export function sourceState() {
