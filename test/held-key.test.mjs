@@ -55,6 +55,7 @@ import { CpmVolume } from "../tec-os/tools/lib/cpmfs.mjs";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { HOLD_CYCLES, STARTUP_CYCLES, pumpKeys } from "../src/keys.mjs";
+import { legacyMon3 } from "./lib/legacy-mon3.mjs";
 import { ROOT } from "./lib/root.mjs";
 import { card, power, recipeOn } from "./lib/page.mjs";
 
@@ -75,6 +76,7 @@ function driveA(image) {
 /** The starter card, MON3 on A:, with STARTUP.CMD holding LINES. */
 async function startupCard(...lines) {
   const image = await card(recipeOn("MON3"));
+  if (lines.includes("MON3.SVC")) await legacyMon3(image);
   driveA(image).write("STARTUP.CMD", Buffer.from(lines.map((l) => `${l}\r\n`).join("") + "\x1a", "latin1"));
   return image;
 }
@@ -124,7 +126,7 @@ function keyAddress(m) {
 
 /** A machine at MON3> with HELLO3 running under CON TTY. */
 async function hello3() {
-  const m = power(await card(recipeOn("MON3")), "pico", 40);
+  const m = power(await legacyMon3(await card(recipeOn("MON3"))), "pico", 40);
   m.runUntilChecked(() => m.ready(), LIMIT, "the prompt");
   m.command("CON TTY");
   assert.ok(!m.videoConsole(), "CON: is TTY:");
@@ -275,7 +277,7 @@ test("on the GLCD board, keys typed while it starts wait for Tecos's scan", { ti
 });
 
 test("on CRT: HELLO3 takes the page's 1 then Esc, and EXIT reaches A>", { timeout: 300_000 }, async () => {
-  const m = power(await card(recipeOn("MON3")), "pico", 40);
+  const m = power(await legacyMon3(await card(recipeOn("MON3"))), "pico", 40);
   m.runUntilChecked(() => m.ready() && m.screen().some((l) => l.trimEnd() === "A:MON3>"), LIMIT, "the prompt");
   assert.ok(m.videoConsole(), "CON: is CRT:");
   assert.match(m.command("TAS HELLO3 HELLO3.BIN", { maxCycles: 3_000_000_000 }), /HELLO3\.BIN written/);

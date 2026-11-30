@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { card, recipeOn, web, DIST } from './lib/assets.mjs';
 import { open, serve } from './lib/serve.mjs';
+import { legacyMon3 } from './lib/legacy-mon3.mjs';
 import { fromTecos } from './lib/root.mjs';
 import { parseContainer, findVolume, volumePayload } from '../tec-os/tools/lib/container.mjs';
 import { CpmVolume } from '../tec-os/tools/lib/cpmfs.mjs';
@@ -18,7 +19,7 @@ async function fixture(t, image) {
   web(); const server = await serve(), url = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ headless: true });
   t.after(async () => { await browser.close(); await new Promise(ok => server.close(ok)); });
-  const opened = await open(browser, url, image, 'tms', 40);
+  const opened = await open(browser, url, await legacyMon3(image), 'tms', 40);
   t.after(() => opened.context.close());
   await opened.page.waitForFunction(() => globalThis.tecos?.screen().some(l => /^A:\w+>$/.test(l.trim())));
   await opened.page.click('#tms'); await opened.page.keyboard.type('mon3\n');

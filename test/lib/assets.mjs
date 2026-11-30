@@ -12,7 +12,7 @@ export const DIST = resolve(ROOT, "dist");
 let built = false;
 /** Build dist/ once per test process. */
 export function web() {
-  if (!built) execFileSync(process.execPath, [resolve(ROOT, "tools/build.mjs")], { stdio: "pipe" });
+  if (!built) execFileSync(process.execPath, [resolve(ROOT, "tools/build.mjs")], { stdio: ["ignore", "pipe", "pipe"] });
   built = true;
 }
 
