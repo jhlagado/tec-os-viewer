@@ -6,6 +6,7 @@ import { Persistence } from '../../src/persistence.mjs';
 import { parseContainer, volumePayload } from '../../tec-os/tools/lib/container.mjs';
 import { CpmVolume } from '../../tec-os/tools/lib/cpmfs.mjs';
 import { chooseText } from '../../src/text.mjs';
+import { STORAGE } from '../../src/store.mjs';
 
 export const pageSource = readFileSync(new URL('../../src/main.mjs', import.meta.url), 'utf8');
 export const gate = () => { let release; const promise = new Promise(r => { release = r; }); return { promise, release }; };
@@ -32,7 +33,7 @@ export function pageHarness(image, overrides = {}) {
   state.machine ??= createMachine();
   const { state: _stateOverrides, ...contextOverrides } = overrides;
   const context = {
-    state, Persistence, GuestCacheObserver: class { constructor(machine, _binding, _profile, image) { this.machine = machine; this.image = image; } reset() {} invalidate() {} status() { return { supported: false }; } }, parseContainer, volumePayload, CpmVolume, chooseText,
+    STORAGE, state, Persistence, GuestCacheObserver: class { constructor(machine, _binding, _profile, image) { this.machine = machine; this.image = image; } reset() {} invalidate() {} status() { return { supported: false }; } }, parseContainer, volumePayload, CpmVolume, chooseText,
     $: element, saveCard: async bytes => { writes.push(bytes.slice()); },
     needsStarter: () => false, prepareCard: () => ({ changed: false }),
     loadRom: async () => ({ rom: new Uint8Array(), symbols: new Map() }),

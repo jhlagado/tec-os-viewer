@@ -20,6 +20,7 @@ function startup(code = source, saved = null, {
   if (saved !== null) stored.set(`${STORAGE}.width`, saved);
   if (savedDisplay !== null) stored.set(`${STORAGE}.display`, savedDisplay);
   const context = {
+    STORAGE,
     localStorage: {
       getItem(key) {
         reads.push(key);
