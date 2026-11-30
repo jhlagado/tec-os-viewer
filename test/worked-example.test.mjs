@@ -74,7 +74,7 @@ function samplePosition(image) {
   assert.deepEqual(bytes, padded, "card source equals pinned source with CRLF, EOF and zero record padding");
   const lines = bytes.subarray(0, bytes.indexOf(0x1a)).toString("latin1").split("\r\n");
   const line = lines.findIndex((l) => l === 'HELLO:    DB    "Hello from Tecos."') + 1;
-  assert.equal(line, 193, "the pinned greeting line");
+  assert.equal(line, 189, "the pinned greeting line"); // 193 before DIGTONE.INC left SAMPLE at ABI 6.2
   const text = lines[line - 1];
   assert.equal(text.indexOf("Hello") + 1, 18, "the pinned greeting text column");
   assert.ok(!text.includes("\t"), "the compact greeting has no tabs to expand");
@@ -86,7 +86,7 @@ function samplePosition(image) {
 
 test("the card's compact source has the qualified bytes and greeting coordinates", async (t) => {
   const position = samplePosition(await card());
-  assert.equal(position.cursor, "L193 C33");
+  assert.equal(position.cursor, "L189 C33");
   t.diagnostic(JSON.stringify(position));
 });
 
