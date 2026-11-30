@@ -6,7 +6,10 @@
 // caller can report unsaved data and
 // retry.
 
-const DB = "tecos-preview-abi6-612ca82a1421";
+// The Preview's database, and the prefix of its localStorage keys in
+// main.mjs. The published Preview has used this name since gh-pages
+// 9459671; changing it would orphan the cards users saved there.
+const DB = "tecos-preview-abi6-57cdf45a1421";
 const STORE = "cards";
 const KEY = "current";
 
