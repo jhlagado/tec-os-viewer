@@ -33,7 +33,7 @@ test('a slow earlier starter cannot overwrite a subsequently opened image', asyn
   const first = card(), next = card(), held = gate(), stored = [];
   fileSystem(next).write('OPENED.TXT', Uint8Array.of(79));
   const p = pageHarness(card(), { starterCard: async () => { await held.promise; return first; }, saveCard: async image => stored.push(image.slice()) });
-  const starter = p.handlers.starter(); const opened = p.handlers.openimg(opening(next));
+  const starter = p.handlers.starter({ detail: 0 }); const opened = p.handlers.openimg(opening(next));
   await tick(); assert.equal(stored.length, 0); held.release(); await Promise.all([starter, opened]);
   assert.equal(stored.length, 2); assert.equal(Buffer.compare(stored[0], first), 0); assert.equal(Buffer.compare(stored[1], next), 0); assert.equal(Buffer.compare(p.state.card, next), 0);
 });
@@ -63,7 +63,7 @@ test('unread-record protection survives imports, replacements and preferences', 
   const image = card();
   const p = pageHarness(image, { starterCard: async () => card(), prepareCard: () => ({ changed: true }) });
   p.persistence.protectedRecord = true;
-  await p.handlers.putfile(copying()); await p.handlers.starter(); await p.handlers.openimg(opening(card()));
+  await p.handlers.putfile(copying()); await p.handlers.starter({ detail: 0 }); await p.handlers.openimg(opening(card()));
   p.elements.profile.value = '80'; await p.handlers.profile({ target: { value: '80' } });
   p.elements.display.value = 'glcd'; await p.handlers.display({ target: { value: 'glcd' } });
   await p.handlers.reset(); await p.handlers.power(); await p.persistence.autosave();
