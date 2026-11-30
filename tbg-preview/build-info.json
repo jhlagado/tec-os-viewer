@@ -11,8 +11,8 @@
       "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
     },
     "TBUG.SVC": {
-      "commit": "2909d73a5766d222a56bb5116533c0bad9828f7a",
-      "sha256": "0b40c2f61e0dd8e3918bab5d2128b458d13979ebc0351b5da20f0e9bfed67dca"
+      "commit": "afd9f97a45e3e9d413c6285f282dd38c76fe189c",
+      "sha256": "1c0012f6c53f9c434c3ab63ef0c93b452ce38a97511627ac0b0d9fba5a8f1092"
     },
     "TED.COM": {
       "commit": "716ce039f2c15a3fd6e4ffaca3f631f8ad93f08b",
@@ -31,19 +31,19 @@
       "sha256": "427b0275aecf98f1eacdca89a39c25c47a7ef69f6e2cf63b5a011f61a87ae359"
     },
     "TBUG.HLP": {
-      "commit": "2909d73a5766d222a56bb5116533c0bad9828f7a",
-      "sha256": "61b72da4f40a50fd36e1226922091e0426559fa9d1ca892bc7d7f452865e1616"
+      "commit": "afd9f97a45e3e9d413c6285f282dd38c76fe189c",
+      "sha256": "b7a0ff3e7b79a3ed91d6c08a115a395d6a0cf6774ab829392f388d6d08498723"
     }
   },
-  "starterRecipeSha256": "42ca7ecc4adbe13b841d636836689fdb6725cdb30c42757decdcd7cb14a5df4f",
+  "starterRecipeSha256": "6ad040218a28240731ab6fa5db3a86a62cdfea6f18b3c30034386ea46520dbc2",
   "payloads": {
     "index.html": {
-      "bytes": 728493,
-      "sha256": "d3e2d8604927f2a6a1699d1c1d7301b76e657180a27ca4dda6f1020362a9d354"
+      "bytes": 728492,
+      "sha256": "bf367b700edf3487330ed5c88c0bcd56ee30474f14c8a870745f09566dd5346a"
     },
     "tbug-glyphs.png": {
-      "bytes": 1561,
-      "sha256": "578d229e0bbc51b4714584de4d81d30d01224fef0aa37203215de0cb3233d08e"
+      "bytes": 1556,
+      "sha256": "836046c9ac15fb23901c746888ca0e8702ccb8dfeeedcff2b62f3280a1250184"
     }
   }
 }
