@@ -90,8 +90,8 @@ export function problems() {
   if (recipe.profile !== "tecos") fault("profile must be tecos");
   const systemVolumes = Array.isArray(recipe.volumes)
     ? recipe.volumes.filter((volume) => String(volume?.mount ?? "").toUpperCase().replace(/:$/, "") === "A") : [];
-  if (systemVolumes.length !== 1 || systemVolumes[0].geometry !== "G1M" || systemVolumes[0].readOnly) {
-    fault("starter files need one writable G1M volume mounted at A");
+  if (systemVolumes.length !== 1 || systemVolumes[0].geometry !== "G2M" || systemVolumes[0].readOnly) {
+    fault("starter files need one writable G2M volume mounted at A");
   }
   // Tecos's card builder refuses a
   // volume that names writeBehind: the
