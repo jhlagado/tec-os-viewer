@@ -205,6 +205,12 @@ Tecos's README describes, and Tecos checks the runner against its pins.
 - `npm run page` runs both, then writes `dist/tec-os-viewer.html`, one page with everything embedded, labelled with this
   repository's commit and Tecos's. It refuses, naming the cause, unless `dist/build.json` records a clean build of the current
   commits and every file in `dist/` still matches it.
+- `npm run preview` runs `npm run page`, then stages the Viewer Preview in `dist/preview/`: `index.html`, the page, and
+  `build-info.json`, which names both commits, the ROM's hash and ABI, the storage name and each outside component's commit and
+  hash, all read from the build. A clean `--recurse-submodules` checkout of the same commits gives the same bytes. To publish,
+  copy both files into `preview/` on `gh-pages` in one commit.
+- After moving the `tec-os` pin, `node tools/guest-profile.mjs --rebind` binds `src/guest-profile.json` to the new ROM. It prints
+  each changed byte of the observed code; commit the result only when every change is an address operand.
 - `npm test` runs every test; `npm run quick` runs the bundle and the serial board's boot, in seconds. Both need `npm run tecos` first.
 
 Browser tests normally use Playwright's installed Chromium. Where browser
