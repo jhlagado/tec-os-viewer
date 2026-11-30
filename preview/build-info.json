@@ -35,15 +35,19 @@
       "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
     },
     "MON3.SVC": {
-      "commit": "9d707e28798176b7cdcd68cf23489c88994e47ba",
-      "sha256": "2ea763cfbc92491d61f0c735714919b3d7944fa245c07bd179e644e0233510c3"
+      "commit": "b6d33388cd020789c0c5ee8b3afa9bb55f5845a6",
+      "sha256": "63271e3ae3e265a687243db418f6e55292935ada2440ab236a11156656707896"
+    },
+    "MRUN.COM": {
+      "commit": "b6d33388cd020789c0c5ee8b3afa9bb55f5845a6",
+      "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
     }
   },
-  "starterRecipeSha256": "59019d6c8fcd5ff2b4aba5555a7b32b4ecf7d5a5e1bbb948560f2578752c9aa3",
+  "starterRecipeSha256": "b588c2e9667a736f878208786229a0fb7762a7e3ee9e911fe8be1d81363a636e",
   "payloads": {
     "index.html": {
-      "bytes": 726101,
-      "sha256": "38d72beba21b8a692e411b3d674aa92794ef91c2e1cbe42936cd0dafe7d11394"
+      "bytes": 728725,
+      "sha256": "73a9c7f06cb5c867502c2bbdb8bde3b89547617cb038056a0cd5458069133f3b"
     },
     "tbug-glyphs.png": {
       "bytes": 1549,
