@@ -467,7 +467,6 @@ function onKey(route) {
 }
 
 $("serial").addEventListener("keydown", onKey(() => "serial"));
-for (const id of ["tms", "glcd", "leds", "lcd"]) $(id).addEventListener("click", () => $(id).focus());
 
 // Keys without a character of their own, such as Tab and the arrows,
 // keep the Shift or Ctrl held with them, so Shift+Tab, Ctrl+Up and
@@ -566,7 +565,7 @@ function phoneFocus(el, target) {
   el.after($("touchkeys"));
 }
 
-for (const [id, target] of [["tms", "matrix"], ["glcd", "matrix"], ["leds", "matrix"], ["serial", "serial"]]) {
+for (const [id, target] of [["tms", "matrix"], ["glcd", "matrix"], ["leds", "matrix"], ["lcd", "matrix"], ["serial", "serial"]]) {
   const el = $(id);
   el.addEventListener("pointerdown", (e) => {
     phone.pointer = e.pointerType;
@@ -746,7 +745,8 @@ function notOpened(err) {
   fileProblem(`${err.published ? "Card replaced; restart failed" : "Not opened"}: ${err.message}`, "open");
 }
 
-$("starter").addEventListener("click", () => {
+$("starter").addEventListener("click", (e) => {
+  if (e.detail) e.currentTarget.blur();
   const options = choices();
   return lifecycle(async () => useCard(await starterCard(), options))
     .catch(notOpened);
@@ -815,7 +815,7 @@ $("display").value = state.display;
 $("display").addEventListener("change", (e) => {
   const options = { ...choices(), display: e.target.value };
   return powerOn(options)
-    .then(() => { localStorageSet("tecos-preview-abi6-612ca82a1421.display", options.display); (options.display === "tms" ? $("tms") : $("glcd")).focus(); })
+    .then(() => { localStorageSet("tecos-preview-abi6-612ca82a1421.display", options.display); })
     .catch(notRestarted);
 });
 $("profile").value = state.width;
@@ -852,7 +852,5 @@ const startup = lifecycle(async () => {
   await persistence.autosave();
   refreshCard();
   requestAnimationFrame(frame);
-  // An async startup may finish after the user has focused the phone keyboard
-  // or another control. Only supply default focus while none was selected.
-  if (document.activeElement === document.body) $("tms").focus();
+
 }).catch(err => fileProblem(`Startup failed: ${err.message}`, "startup"));
