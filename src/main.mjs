@@ -745,7 +745,8 @@ function notOpened(err) {
   fileProblem(`${err.published ? "Card replaced; restart failed" : "Not opened"}: ${err.message}`, "open");
 }
 
-$("starter").addEventListener("click", () => {
+$("starter").addEventListener("click", (e) => {
+  if (e.detail) e.currentTarget.blur();
   const options = choices();
   return lifecycle(async () => useCard(await starterCard(), options))
     .catch(notOpened);
