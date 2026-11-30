@@ -6,10 +6,12 @@
 // caller can report unsaved data and
 // retry.
 
-// The Preview's database, and the prefix of its localStorage keys in
-// main.mjs. The published Preview has used this name since gh-pages
-// 9459671; changing it would orphan the cards users saved there.
-export const STORAGE = "tecos-preview-abi6-57cdf45a1421";
+// The database, and the prefix of the page's localStorage keys in
+// main.mjs. The standard page keeps its cards under "tecos".
+// tools/preview.mjs sets TECOS_STORAGE in gh-pages preview/, whose
+// cards have been saved under tecos-preview-abi6-57cdf45a1421 since
+// 9459671; changing either name would orphan the cards saved there.
+export const STORAGE = globalThis.TECOS_STORAGE ?? "tecos";
 const DB = STORAGE;
 const STORE = "cards";
 const KEY = "current";

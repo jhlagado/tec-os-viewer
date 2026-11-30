@@ -11,7 +11,7 @@ import { parseContainer, volumePayload } from "../tec-os/tools/lib/container.mjs
 import { CpmVolume } from "../tec-os/tools/lib/cpmfs.mjs";
 import { buildRecipe } from "../tec-os/tools/lib/recipe.mjs";
 import { keyInput, keyText, pumpKeys, queueInput, resetKeys } from "./keys.mjs";
-import { loadCard, saveCard } from "./store.mjs";
+import { STORAGE, loadCard, saveCard } from "./store.mjs";
 import { Persistence } from "./persistence.mjs";
 import { bindGuestProfile, GuestCacheObserver } from "./guest-cache.mjs";
 import { chooseText, fromCard } from "./text.mjs";
@@ -21,8 +21,8 @@ import { createLcdRenderer } from "./lcd.mjs";
 const CPU_HZ = 4_000_000;
 const $ = (id) => document.getElementById(id);
 
-const savedWidth = localStorageGet("tecos-preview-abi6-57cdf45a1421.width");
-const savedDisplay = localStorageGet("tecos-preview-abi6-57cdf45a1421.display");
+const savedWidth = localStorageGet(`${STORAGE}.width`);
+const savedDisplay = localStorageGet(`${STORAGE}.display`);
 const state = {
   width: ["32", "40", "80"].includes(savedWidth) ? savedWidth : "40",
   display: ["tms", "glcd"].includes(savedDisplay) ? savedDisplay : "tms",
@@ -815,13 +815,13 @@ $("display").value = state.display;
 $("display").addEventListener("change", (e) => {
   const options = { ...choices(), display: e.target.value };
   return powerOn(options)
-    .then(() => { localStorageSet("tecos-preview-abi6-57cdf45a1421.display", options.display); })
+    .then(() => { localStorageSet(`${STORAGE}.display`, options.display); })
     .catch(notRestarted);
 });
 $("profile").value = state.width;
 $("profile").addEventListener("change", (e) => {
   const options = { ...choices(), width: e.target.value };
-  return powerOn(options).then(() => localStorageSet("tecos-preview-abi6-57cdf45a1421.width", options.width)).catch(notRestarted);
+  return powerOn(options).then(() => localStorageSet(`${STORAGE}.width`, options.width)).catch(notRestarted);
 });
 $("reset").addEventListener("click", () => lifecycle(() => {
   reset();

@@ -13,7 +13,6 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { STORAGE } from "../src/store.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = resolve(ROOT, "dist");
@@ -21,7 +20,19 @@ const OUT = resolve(DIST, "preview");
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 const build = JSON.parse(readFileSync(resolve(DIST, "build.json"), "utf8"));
-const page = readFileSync(resolve(DIST, "tec-os-viewer.html"));
+// The Preview keeps the database its users have saved cards in since
+// gh-pages 9459671, and says it is the Preview. The standard page,
+// tec-os-viewer.html, keeps "tecos".
+const STORAGE = "tecos-preview-abi6-57cdf45a1421";
+const standard = readFileSync(resolve(DIST, "tec-os-viewer.html"), "utf8");
+const marked = (text, from, to) => {
+  if (!text.includes(from)) throw new Error(`tec-os-viewer.html has no ${from}`);
+  return text.replace(from, to);
+};
+const page = Buffer.from(marked(marked(marked(standard,
+  "<head>", `<head>\n    <script>globalThis.TECOS_STORAGE = "${STORAGE}";</script>`),
+  "<title>Tecos</title>", "<title>Tecos Preview</title>"),
+  "<h1>Tecos <span", "<h1>Tecos Preview <span"));
 const rom = readFileSync(resolve(DIST, "roms/tecos.rom"));
 const recipe = readFileSync(resolve(DIST, "starter.recipe.json"));
 const inputs = JSON.parse(readFileSync(resolve(ROOT, "tec-os/test/inputs.json"), "utf8")).inputs;
