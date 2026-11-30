@@ -28,9 +28,9 @@ The **Columns** selector provides all three choices. Changing Columns or Display
 restarts the machine and restores the card's default drives and startup. Missing, invalid or
 unavailable saved preferences use 40 columns.
 
-The firmware pin is Tecos `e81d174c`, with every program on the card saying Tecos, whose banner says "Tecos 0.1 for TEC-1G", with TBUG from tbug `1215559` (`tbug NAME`, F1 for help, the Labels view, no key repeats, the first stop in Code), a bare service name read from A: as a COM is, BOUNCE titled BAZ BASIC, BAZC, the BASIC compiler under its new name, `TAS.COM` on every A: volume, the CCP's own pager, 96-byte line history, `CLS` and the prompt `A:SYSTEM>` naming the drive's volume, with or without the shell (ABI 5.6, `TNPAGE` and `TNPRMPT`), Shift-Tab as back-tab, with the packed ROM font (glyphs through service 17), services claiming RST 7 alone,
+The firmware pin is Tecos `ff31078`, ABI 6.1 with the character LCD services and the RAM service entry at `BF40h`, MRUN.COM beside the standalone `MON3.SVC`, with every program on the card saying Tecos, whose banner says "Tecos 0.1 for TEC-1G", with TBUG from tbug `9d3a0d6` (`tbug NAME`, F1 for help, the Labels view, no key repeats, the first stop in Code), a bare service name read from A: as a COM is, BOUNCE titled BAZ BASIC, BAZC, the BASIC compiler under its new name, `TAS.COM` on every A: volume, the CCP's own pager, 96-byte line history, `CLS` and the prompt `A:SYSTEM>` naming the drive's volume, with or without the shell (ABI 5.6, `TNPAGE` and `TNPRMPT`), Shift-Tab as back-tab, with the packed ROM font (glyphs through service 17), services claiming RST 7 alone,
 the COM launch vector `COMVEC`, the ROM's name parser exported as `TNPARSE` (ABI 5.4) and F1-F10 on Fn with a digit key, Page Up, Page Down, Home and End on Fn with an arrow and Shift with an arrow sent as xterm sends it, with the five-volume starter card (SYSTEM, ASM,
-BASIC, MON3 and GAMES on A:, WORK on B:, a spare C:) and TBUG from tbug `1215559`, with its symbols built in, which builds with
+BASIC, MON3 and GAMES on A:, WORK on B:, a spare C:) and TBUG from tbug `9d3a0d6`, with its symbols built in, which builds with
 TAS alone, on the release 1 candidate with BASIC: the Compact font, a cold
 40-column console, the squeezed ROM with a small CCP and three drives,
 `SHELL.SVC`, the resident shell, in 9 pages, `MON3.SVC`, the standalone compatibility service,
@@ -174,11 +174,11 @@ from it and holds no copy of them. The viewer installs nothing of its own: the r
 `tec-os/node_modules`, which `npm run tecos` installs. `pins.json` holds the SHA-256 of the ROM, of each file on the card and of the starter recipe's canonical form,
 as Tecos's build at the pin gives them.
 
-`npm run tecos` needs read access to six repositories: jhlagado/tec-os, the `tec-os` submodule, at the pin, and the five its
-inputs come from, at the commits Tecos's `test/inputs.json` pins: jhlagado/tas (`f1e4dbc` for `TAS.COM` and the runner),
-jhlagado/ted (`b2f98bc` for `TED.COM`), jhlagado/baza (`3f31488` for the compiler, the runtime and `BAZ.COM`, `7beac04` for
-BOUNCE), jhlagado/tbug (`1215559` for `TBUG.SVC` and `TBUG.HLP`) and jhlagado/debug80-tec1g-mon3
-(`000c052`, MON-3's ROM and sources). Without that access, supply the inputs in `tec-os/.inputs/`, or use the [live demo](https://jhlagado.github.io/tec-os-viewer/).
+`npm run tecos` needs read access to seven repositories: jhlagado/tec-os, the `tec-os` submodule, at the pin, and the six its
+inputs come from, at the commits Tecos's `test/inputs.json` pins: jhlagado/tas (`e153f0b` for `TAS.COM` and the runner),
+jhlagado/ted (`716ce03` for `TED.COM`), jhlagado/baza (`5ddbc30` for the compiler, the runtime and `BAZ.COM`, `7beac04` for
+BOUNCE), jhlagado/tbug (`9d3a0d6` for `TBUG.SVC` and `TBUG.HLP`, its Preview build), jhlagado/tecos-mon3 (`01b9a3b` for
+`MON3.SVC` and `MRUN.COM`) and jhlagado/debug80-tec1g-mon3 (`000c052`, MON-3's ROM and sources). Without that access, supply the inputs in `tec-os/.inputs/`, or use the [live demo](https://jhlagado.github.io/tec-os-viewer/).
 
 ```
 git clone --recurse-submodules https://github.com/jhlagado/tec-os-viewer.git
