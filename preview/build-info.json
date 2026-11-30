@@ -43,11 +43,11 @@
       "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
     }
   },
-  "starterRecipeSha256": "b588c2e9667a736f878208786229a0fb7762a7e3ee9e911fe8be1d81363a636e",
+  "starterRecipeSha256": "8d06098b3e769714b1669049ac40619c09bbb2227ee509f0cf77aeb09b630a72",
   "payloads": {
     "index.html": {
-      "bytes": 728725,
-      "sha256": "73a9c7f06cb5c867502c2bbdb8bde3b89547617cb038056a0cd5458069133f3b"
+      "bytes": 729795,
+      "sha256": "f4c569879c225258bfc72c893cacec39cdfccc90cda04c48e5a9c746e3876382"
     },
     "tbug-glyphs.png": {
       "bytes": 1549,
