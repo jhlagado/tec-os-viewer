@@ -1,9 +1,10 @@
 {
   "publication": "firmware-preview",
-  "viewerCommit": "1686db770c4b29530230c2281413f03c92f913b2",
-  "firmwareCommit": "58a135cc602670555b763db15b574ce751188f58",
+  "viewerCommit": "48ab7e582fef1cdb2a2f3fc7ec846f4055b573e4",
+  "firmwareCommit": "518e3ccf5ecfb157c35f597cfd30c31d2352140e",
   "firmwareAbi": 6,
-  "firmwareSha256": "9a93f5656e195ab0697224024cc2825022d4235cabbcb2c517307d2e66e2b5e3",
+  "firmwareAbiMinor": 2,
+  "firmwareSha256": "d298246b09946ed7b23cab676ffd4feb188dfa7ce6e36a76b77848bdcc659d67",
   "storageNamespace": "tecos-preview-abi6-57cdf45a1421",
   "components": {
     "TAS.COM": {
@@ -11,8 +12,12 @@
       "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
     },
     "TBUG.SVC": {
-      "commit": "e64342da58370dd540a046f792cb1bbab11ed361",
-      "sha256": "60bef7d670f2f6b56b5ebc388c8f797adb073454f950c2a30044113c4e5ee7fc"
+      "commit": "30f473681cfe7536a4b48305a09be7c9c0ffe4cb",
+      "sha256": "4221fc1b0c7eca1f6f5ca3aa9be29a109612117ea27456517c1c5c3003065655"
+    },
+    "TBUG.HLP": {
+      "commit": "30f473681cfe7536a4b48305a09be7c9c0ffe4cb",
+      "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
     },
     "TED.COM": {
       "commit": "716ce039f2c15a3fd6e4ffaca3f631f8ad93f08b",
@@ -30,29 +35,20 @@
       "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
       "sha256": "427b0275aecf98f1eacdca89a39c25c47a7ef69f6e2cf63b5a011f61a87ae359"
     },
-    "TBUG.HLP": {
-      "commit": "ec758178cd8fbde22888e3a31960f3250c323d74",
-      "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
-    },
     "MON3.SVC": {
-      "commit": "01b9a3ba7b2a8bafd6316b32de58b5aee040a4f4",
-      "sha256": "9ba1725cdfec103ede73c426506d2374c4be3a5d97ca9fe329e9f759a70e1429"
+      "commit": "bc41a1aa6a2c259dc7557a9550574d79c89f6181",
+      "sha256": "a42896ae72eb8b3762721abeace9aa17f016a55bc1fc7d44c26876839eb5cf33"
     },
     "MRUN.COM": {
-      "commit": "b6d33388cd020789c0c5ee8b3afa9bb55f5845a6",
+      "commit": "bc41a1aa6a2c259dc7557a9550574d79c89f6181",
       "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
     }
   },
-  "starterRecipeSha256": "98ece9e56acdd3c771837d1c204c6cf9030635319041e18433bbd3a72c245475",
+  "starterRecipeSha256": "0a79867c10b3091c2b718bd51ba35d0522efc1f413a5ee40c1a606fd34081085",
   "payloads": {
     "index.html": {
-      "bytes": 728508,
-      "sha256": "8f31ae6e2dc34c6058cdffd8d1275e1aebddb65548e537f73a71584d6f33db70"
-    },
-    "tbug-glyphs.png": {
-      "bytes": 1549,
-      "sha256": "89e1601b00b676b781425f033d401cfc061425855a841489f7500f12bf053567"
+      "bytes": 737914,
+      "sha256": "442dfdabd6103978a8c97579e4b6072f280fda2b4d8979c4bbfae9a1b455e307"
     }
-  },
-  "firmwareAbiMinor": 1
+  }
 }

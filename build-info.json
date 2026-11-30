@@ -1,8 +1,50 @@
 {
-  "viewerCommit": "feb6ee945a04acaa3c41299ddd207fd1dd2f521d",
-  "firmwareCommit": "e81d174cdfc4633db257e9f8c53600add8b5f916",
-  "firmwareRomSha256": "55997dbc8801ea1f35d367038a2bab84502c2fff46cd35342e3ced9079ee3506",
+  "viewerCommit": "48ab7e582fef1cdb2a2f3fc7ec846f4055b573e4",
+  "firmwareCommit": "518e3ccf5ecfb157c35f597cfd30c31d2352140e",
+  "firmwareAbi": 6,
+  "firmwareAbiMinor": 2,
+  "firmwareRomSha256": "d298246b09946ed7b23cab676ffd4feb188dfa7ce6e36a76b77848bdcc659d67",
   "publication": "standalone-demo",
+  "storageNamespace": "tecos",
+  "components": {
+    "TAS.COM": {
+      "commit": "e153f0ba9a7034210cb7e1efa2f85d5ac2e830de",
+      "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
+    },
+    "TBUG.SVC": {
+      "commit": "30f473681cfe7536a4b48305a09be7c9c0ffe4cb",
+      "sha256": "4221fc1b0c7eca1f6f5ca3aa9be29a109612117ea27456517c1c5c3003065655"
+    },
+    "TBUG.HLP": {
+      "commit": "30f473681cfe7536a4b48305a09be7c9c0ffe4cb",
+      "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
+    },
+    "TED.COM": {
+      "commit": "716ce039f2c15a3fd6e4ffaca3f631f8ad93f08b",
+      "sha256": "18c247a308982fa0d9b2bf673fb18a43357cd65a54798995f03b7c7da63ec836"
+    },
+    "BAZ.COM": {
+      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
+      "sha256": "5dd7c7a94016a177bb9fa23431e4eb0fb69b7c9743ea25ee8de1fa28086d1387"
+    },
+    "BAZC.COM": {
+      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
+      "sha256": "27649bc0946a070f3d39ac5155de1cb5e51974b5811f7d8d58ac563c2cb7b972"
+    },
+    "BAZC.RTL": {
+      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
+      "sha256": "427b0275aecf98f1eacdca89a39c25c47a7ef69f6e2cf63b5a011f61a87ae359"
+    },
+    "MON3.SVC": {
+      "commit": "bc41a1aa6a2c259dc7557a9550574d79c89f6181",
+      "sha256": "a42896ae72eb8b3762721abeace9aa17f016a55bc1fc7d44c26876839eb5cf33"
+    },
+    "MRUN.COM": {
+      "commit": "bc41a1aa6a2c259dc7557a9550574d79c89f6181",
+      "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
+    }
+  },
+  "starterRecipeSha256": "0a79867c10b3091c2b718bd51ba35d0522efc1f413a5ee40c1a606fd34081085",
   "payloads": {
     ".nojekyll": {
       "bytes": 0,
@@ -13,128 +55,8 @@
       "sha256": "6f0e2a6ac05068c54d7d82d92e437dadab46012bbafe641246bf429d88fb07e9"
     },
     "index.html": {
-      "bytes": 722884,
-      "sha256": "ee0575cdb1f49eba8e230faf324dd2e3c67dccae963924245305d80e4ac12247"
+      "bytes": 737815,
+      "sha256": "7f658f6d6c34e390fe2d4b0a9a1fff0b20c0e1895d7b862f1655b91be6adbfb9"
     }
-  },
-  "defaultColumns": 40,
-  "basic": {
-    "cardFiles": [
-      "BAZC.COM",
-      "BAZC.RTL",
-      "BAZ.COM",
-      "TIMES.BAS",
-      "BOUNCE.BAS",
-      "CAVERNS.BAS",
-      "CAVERNS.TXT",
-      "CAVERNS.COM",
-      "BOUNCE.COM"
-    ],
-    "bazcCommit": "3f31488041961b1d0a1ee3aac46d91f61955f6ee",
-    "tedCommit": "b2f98bce48e1d1b8f8e19f1532c3a1e91ecce74f",
-    "bounceCommit": "7beac04497888664c7d092b9d168ef538c0d9346",
-    "bazcRuntimeCommit": "3f31488041961b1d0a1ee3aac46d91f61955f6ee",
-    "bazCommit": "3f31488041961b1d0a1ee3aac46d91f61955f6ee"
-  },
-  "snake9": {
-    "sourceSha256": "9528ea653fc615f1975a31489b427fc17f9217e033ab8448a64f3d9d9801d887",
-    "binarySha256": "c1fa08cc2e19f13a56b41a484a56d9c9d1876ffa2d9ec4a82cdb780b962c3c5d"
-  },
-  "standaloneQa": {
-    "scope": "Two complete strict Viewer rounds at 8ca9d52 (Tecos 90ec6e8, TBUG 1215559): 40 files, 238/238 each, with test/tbg 4/4 after each. Both standalone builds match the Chromium boot test.",
-    "starterShell": "SHELL.SVC 9 pages (3,584 bytes on the card); DIR, COPY and SERVICES an overlay read from its file; the pager, history, CLS and prompt from the ROM; bare names run COM, then SVC, then CMD; built-ins first",
-    "bareCcp": "The ROM CCP pages, keeps a 96-byte line history, clears with CLS and prompts d:LABEL>, e.g. A:SYSTEM>, with or without the shell"
-  },
-  "previousQualification": "f4449261687dae3694db937733c0095a0e23bb3f",
-  "tas": {
-    "tasCommit": "f1e4dbcb3ae48b18b7d06dfd395d19cfa0612d8e",
-    "bytes": 10976,
-    "sha256": "3bd8a56974a0a9b87b028535eaed484d43d0df15729b340a95d0dfd2ef5ace61",
-    "progressIndicator": true,
-    "bareEnd": "No-op; assembly continues; operands refused",
-    "comOriginDiagnostic": "COM output selected. COM must start at 0100H.",
-    "usage": "usage: TAS INPUT.ASM [OUTPUT.TYP]"
-  },
-  "font": {
-    "romFontBytes": 384,
-    "fontWidthTable": 8,
-    "glyphService": 17,
-    "abi": "5.6",
-    "fontServiceRetired": 15,
-    "rst": "services claim RST 7 only",
-    "parserService": {
-      "TNPARSE": 18,
-      "TNPAGE": 19,
-      "TNPRMPT": 20,
-      "TNCOUNT": 21
-    }
-  },
-  "comLaunchVector": {
-    "symbol": "COMVEC",
-    "address": "BF62h",
-    "abiMinor": 3
-  },
-  "card": {
-    "bytes": 14680064,
-    "drives": 3,
-    "volumes": {
-      "A": [
-        "SYSTEM",
-        "ASM",
-        "BASIC",
-        "MON3",
-        "GAMES"
-      ],
-      "B": "WORK",
-      "C": "spare"
-    },
-    "core": [
-      "STARTUP.CMD",
-      "SHELL.SVC",
-      "GLCD.SVC",
-      "TED.COM",
-      "TBUG.SVC",
-      "TBUG.HLP",
-      "TAS.COM"
-    ],
-    "tpa": {
-      "withShell": 44288,
-      "bdosVector": "AE00h"
-    },
-    "tbugCommit": "1215559",
-    "tbugHelpCommit": "1215559",
-    "mon3": {
-      "commit": "9d707e28798176b7cdcd68cf23489c88994e47ba",
-      "sha256": "2ea763cfbc92491d61f0c735714919b3d7944fa245c07bd179e644e0233510c3"
-    }
-  },
-  "ted": {
-    "sessionFiles": [
-      "TED.SES",
-      "TED.ERR",
-      "TED.PRJ"
-    ],
-    "keys": "F9 builds, F5 runs (a .BAS under BAZ), F1 help, F3 another file; ^T retired",
-    "document": {
-      "onCard": true,
-      "maxDocument": 65535,
-      "bytes": 16199,
-      "sha256": "2f5bfb21f46ad155253f2dd30c0f95167f05e06e005466fd600e48759c2f5e8e"
-    }
-  },
-  "keyboard": {
-    "functionKeys": "Fn+1-9 F1-F9, Fn+0 F10; F1-F4 ESC O P-S, F5-F10 ESC [ nn ~",
-    "pageKeys": "Fn+Up/Down/Left/Right: Page Up ESC [5~, Page Down ESC [6~, Home ESC [H, End ESC [F",
-    "shiftArrows": "Shift+arrow: ESC [1;2A-D as xterm sends it; Ctrl+arrow the plain arrow",
-    "option": "Option (Alt) with a letter sends Ctrl with it; Command is the browser's",
-    "backTab": "Shift+Tab: ESC [Z, as Shift with key 9 on the matrix and by serial; Tab alone and with Ctrl 09h",
-    "matrix": "One keyboard, as the TEC-1G has one matrix: keys typed anywhere on the page but the serial pane, the phone keyboard and the page controls are matrix keys; a held key is one press and lifts at its keyup",
-    "ctrlLetters": "Ctrl, Option or the phone keyboard’s Ctrl with a letter is that letter’s matrix key held with Ctrl, so ^C breaks and copies in TED; by serial its control code"
-  },
-  "lcdKeys": "F1-F10 reach the matrix as Fn with a digit (F10 as Fn+0), whichever display was clicked",
-  "rom": {
-    "used": 16135,
-    "free": 249
-  },
-  "mediaVerification": "Standalone MON3 starter card. The ROM and other card files match the previously qualified payloads."
+  }
 }
