@@ -1,18 +1,18 @@
 {
   "publication": "firmware-preview",
   "viewerCommit": "1686db770c4b29530230c2281413f03c92f913b2",
-  "firmwareCommit": "57cdf4556c7f29359f1d4e6acc86432bc10e89be",
+  "firmwareCommit": "f23775e844741287a24a710af6300f8b206b92f0",
   "firmwareAbi": 6,
-  "firmwareSha256": "cd72ca2a262abcd35423728c48c064aa6cb7e3a509de85321f42cdae24d062ab",
-  "storageNamespace": "tecos-preview-abi6-612ca82a1421",
+  "firmwareSha256": "51290225ec686b4fcb477c18aab1466adbec670f4d151e0bf17c1e40beb2ede2",
+  "storageNamespace": "tecos-preview-abi6-57cdf45a1421",
   "components": {
     "TAS.COM": {
       "commit": "e153f0ba9a7034210cb7e1efa2f85d5ac2e830de",
       "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
     },
     "TBUG.SVC": {
-      "commit": "de363e7e882b1aebe0b4d14dd1e37bb011c4481b",
-      "sha256": "5b9b81d088100299eade58b38e37464ce8dab87b434ded89fc13f7dfafa799ae"
+      "commit": "ec758178cd8fbde22888e3a31960f3250c323d74",
+      "sha256": "e88969a49be6b871d1db29b8e23ff810fdddc78908cfad0341790f3deb421df7"
     },
     "TED.COM": {
       "commit": "716ce039f2c15a3fd6e4ffaca3f631f8ad93f08b",
@@ -31,7 +31,7 @@
       "sha256": "427b0275aecf98f1eacdca89a39c25c47a7ef69f6e2cf63b5a011f61a87ae359"
     },
     "TBUG.HLP": {
-      "commit": "de363e7e882b1aebe0b4d14dd1e37bb011c4481b",
+      "commit": "ec758178cd8fbde22888e3a31960f3250c323d74",
       "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
     },
     "MON3.SVC": {
@@ -43,11 +43,11 @@
       "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
     }
   },
-  "starterRecipeSha256": "e53aee4d9cf6e24f8fc49bcbf521f284d3dfaeb4bba375ee696536e107cb611b",
+  "starterRecipeSha256": "f5c03ecabd1f6fb388a3a54d60432ec11953840d2704c03451f3fb9777644f58",
   "payloads": {
     "index.html": {
-      "bytes": 728286,
-      "sha256": "295be2b2843554a6f842af0a94cf828729a56679060f7da3559487407e4f33a2"
+      "bytes": 728240,
+      "sha256": "d4865c47d66befc28af33f6fed4bf97fe6e2295d0b1528491652fd6579b9666e"
     },
     "tbug-glyphs.png": {
       "bytes": 1549,
