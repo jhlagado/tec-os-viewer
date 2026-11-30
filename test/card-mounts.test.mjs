@@ -35,7 +35,7 @@ test("CD C:GAMES shows C: GAMES in the card line and the drive list, and Power c
   assert.match(await line(), OWN, "the card's own drives");
   assert.deepEqual(await options(), ["A: SYSTEM", "B: WORK"]);
 
-  await page.focus("#tms");
+  await page.click("#tms");
   await page.keyboard.type("cd c:games\n");
   await page.waitForFunction(() => /C: GAMES/.test(document.getElementById("cardinfo").textContent), null, { timeout: 60_000 });
   assert.match(await line(), /A: SYSTEM .*B: WORK .*-: ASM .*-: BASIC .*-: MON3 .*C: GAMES/, "GAMES on C:");
@@ -79,7 +79,7 @@ test("a reset with GAMES on A keeps GAMES and its own startup, and CD A:SYSTEM b
     return lines.some((l) => l.startsWith(`A:${n}>GLCD.SVC`)) && new RegExp(`^A:${n}>\\s*$`).test(lines.at(-1) ?? "");
   }, name, { timeout: 60_000 });
   await shellPrompt("SYSTEM");
-  await page.focus("#tms");
+  await page.click("#tms");
   await page.keyboard.type("cd a:games\n");
   await shellPrompt("GAMES");
   await page.waitForFunction(() => /A: GAMES/.test(document.getElementById("cardinfo").textContent), null, { timeout: 60_000 });
@@ -89,7 +89,7 @@ test("a reset with GAMES on A keeps GAMES and its own startup, and CD A:SYSTEM b
   await page.waitForFunction(() => globalThis.tecos.screen().some((l) => /^A: GAMES\s*$/.test(l)), null, { timeout: 60_000 });
   await startupDone("GAMES");
   assert.match(await page.locator("#cardinfo").textContent(), /A: GAMES/, "reset retains the changed selection");
-  await page.focus("#tms");
+  await page.click("#tms");
   await page.keyboard.type("cd a:system\n");
   await shellPrompt("SYSTEM");
   await page.waitForFunction(() => /A: SYSTEM/.test(document.getElementById("cardinfo").textContent), null, { timeout: 60_000 });

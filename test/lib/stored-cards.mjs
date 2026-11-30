@@ -200,7 +200,7 @@ export async function preShellUpgrade(t) {
   const stored = async () => (await storedSha(page)) === sha(want);
   for (let i = 0; i < 20 && !(await stored()); i += 1) await page.waitForTimeout(500);
   assert.ok(await stored(), "the stored card is Node's upgraded card, byte for byte");
-  await page.focus("#tms");
+  await page.click("#tms");
   await page.keyboard.type("services\n");
   await page.waitForFunction(() => globalThis.tecos.screen().some((l) => /^SHELL\b/.test(l)), null, { timeout: 60_000 }).catch(() => {});
   const rows = await page.evaluate(() => globalThis.tecos.screen());
@@ -270,7 +270,7 @@ export async function missingStarterRecovery(t) {
   const setup = (context) => context.route(`${url}starter.recipe.json`, (route) => route.abort());
   const opened = await open(browser, url, old, "tms", "40", { setup });
   await noteThenPrompt(opened.page, "This card is from before the shell, and the page couldn't fetch the starter card to add the shell to it, so it boots without the shell. The next power-on tries again.");
-  await opened.page.focus("#tms");
+  await opened.page.click("#tms");
   await opened.page.keyboard.type("services\n");
   await opened.page.waitForFunction(() => globalThis.tecos.screen().some((l) => /SERVICES\?/.test(l)), null, { timeout: 60_000 });
   assert.deepEqual(opened.errors, []);

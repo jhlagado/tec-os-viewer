@@ -18,7 +18,7 @@ test('browser arrows preserve empty history and recall, edit and execute stored 
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto(`http://127.0.0.1:${server.address().port}/`);
  await page.waitForFunction(()=>globalThis.tecos?.screen().includes('A:SYSTEM>'),null,{timeout:60_000});
- await page.focus('#tms');
+ await page.click('#tms');
  await page.keyboard.type('TY');
  await page.waitForFunction(()=>globalThis.tecos.screen().includes('A:SYSTEM>TY'));
  // The following character witnesses that the earlier arrow left the FIFO.

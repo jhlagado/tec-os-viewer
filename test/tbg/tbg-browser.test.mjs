@@ -38,7 +38,7 @@ test("TBUG launches, steps and resumes in the Viewer", { timeout: 90_000 }, asyn
   /** Wait for a first stop at 0100h: Registers or Code, whichever TBUG shows first. */
   const entry = () => page.waitForFunction(() => /PC[ >]0100|0100>/.test(document.getElementById("lcd").textContent), null, { timeout: 15000 });
   await page.waitForFunction(() => globalThis.tecos?.screen().some((line) => /^A:?[A-Z]*>\s*$/.test(line)), null, { timeout: 12000 });
-  await page.focus("#tms");
+  await page.click("#tms");
   // Release the shell before allocating the resident debugger.
   await page.keyboard.type("unload\n");
   await prompt();
@@ -47,7 +47,7 @@ test("TBUG launches, steps and resumes in the Viewer", { timeout: 90_000 }, asyn
     const lines = globalThis.tecos.screen().filter((line) => line.trim());
     return /^A(:[A-Z0-9]+)?>\s*$/.test(lines.at(-1)) && lines.some((line) => /STEP.COM written/.test(line));
   }, null, { timeout: 12000 });
-  await page.focus("#tms");
+  await page.click("#tms");
   await page.keyboard.type("tbug step\n", { delay: 80 });
   await entry().catch(async (error) => {
     throw new Error(`Entry stop missing. LCD: ${await page.locator("#lcd").textContent()}\n${await page.evaluate(() => globalThis.tecos.screen())}`, { cause: error });
@@ -134,12 +134,12 @@ test("TBUG launches, steps and resumes in the Viewer", { timeout: 90_000 }, asyn
   await page.locator("#tms").click();
   assert.equal(await page.evaluate(() => document.activeElement?.tagName), "BODY", "neither display takes keyboard focus");
   {
-    await page.focus("#tms");
+    await page.click("#tms");
     await page.keyboard.type("tbug line\n", { delay: 80 });
     await entry(); // The first stop, in whichever view TBUG opens.
     await page.locator("#lcd").click();
     await key("F5"); // A line read under TBUG is the program's own.
-    await page.focus("#tms");
+    await page.click("#tms");
     await page.keyboard.type("ABC\n", { delay: 100 });
     await page.waitForFunction(() => globalThis.tecos.screen().some((line) => /^RESULT=ABC\s*$/.test(line)), null, { timeout: 12000 });
     await lcd("Program ended");

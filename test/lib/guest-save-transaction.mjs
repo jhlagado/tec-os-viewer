@@ -205,7 +205,7 @@ async function baseline(f, hold) {
   assert.notEqual(sha(predicted), sha(before));
   await evidence.phase('baseline', { image: sha(before), predicted: sha(predicted) });
   await page.evaluate(hold => { window.saveProbe.armed = true; window.saveProbe.hold = hold; window.saveProbe.recordRates = !hold; }, hold);
-  await page.focus('#tms'); await page.keyboard.type('revprobe\n');
+  await page.click('#tms'); await page.keyboard.type('revprobe\n');
   await page.waitForFunction(expected => document.getElementById('gueststatus').textContent === expected, pendingText, { timeout: 30_000 });
   await evidence.phase('new pending'); return { before, predicted };
 }

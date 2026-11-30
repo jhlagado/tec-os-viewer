@@ -67,7 +67,7 @@ test('a paused guest has pending data while its already stored card remains save
     retainImage('before.img', before);
     facts.push({ phase: 'baseline', guest: await page.locator('#gueststatus').textContent(), browser: await page.locator('#browserstatus').textContent(), image: sha(before) });
     assert.deepEqual(before.subarray(block * 512, (block + 1) * 512), new Uint8Array(512));
-    await page.focus('#tms'); await page.keyboard.type('obsprobe\n');
+    await page.click('#tms'); await page.keyboard.type('obsprobe\n');
     const expectedPending = 'Guest cache: last check: 1 pending blocks';
     await page.waitForFunction(expected => document.getElementById('gueststatus').textContent === expected, expectedPending, { timeout: 30_000 });
     facts.push({ phase: 'new pending', guest: await page.locator('#gueststatus').textContent() });

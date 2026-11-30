@@ -38,7 +38,7 @@ test("TBUG's Code, stepping and help keys work on the standard card", { timeout:
     await page.waitForFunction((b) => document.getElementById("lcd").textContent !== b, before, { timeout: 5000 });
   };
   await page.waitForFunction(() => globalThis.tecos?.screen().some((l) => /^A:?[A-Z]*>\s*$/.test(l)), null, { timeout: 15000 });
-  await page.focus("#tms");
+  await page.click("#tms");
   await page.keyboard.type("unload\n");
   await prompt();
   await page.keyboard.type("tbug over\n", { delay: 80 });
@@ -71,7 +71,7 @@ test("TBUG's Code, stepping and help keys work on the standard card", { timeout:
   await keyThen("q"); // Q asks first.
   await lcd("Quit TBUG? Y/N");
   await key("y");
-  await page.focus("#tms");
+  await page.click("#tms");
   await prompt();
   await page.keyboard.type("tbug rec\n", { delay: 80 });
   await entry();

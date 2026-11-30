@@ -31,7 +31,7 @@ async function stopped(t) {
   const screen = () => page.evaluate(() => globalThis.tecos.screen().filter((l) => l.trim()));
   const prompt = () => page.waitForFunction(() => /^A(:[A-Z0-9]+)?>\s*$/.test(globalThis.tecos?.screen().filter((l) => l.trim()).at(-1) ?? ""), null, { timeout: 15000 });
   await page.waitForFunction(() => globalThis.tecos?.screen().some((l) => /^A:?[A-Z]*>\s*$/.test(l)), null, { timeout: 15000 });
-  await page.focus("#tms");
+  await page.click("#tms");
   await page.keyboard.type("unload\n");
   await prompt();
   await page.keyboard.type("tbug nops\n", { delay: 80 });
@@ -42,7 +42,7 @@ async function stopped(t) {
 
 test("one arrow typed with the screen focused moves TBUG's Code selection once", { timeout: 120_000 }, async (t) => {
   const { page, errors, lcd } = await stopped(t);
-  await page.focus("#tms"); // The screen, not the LCD.
+  await page.click("#tms"); // The screen, not the LCD.
   await page.keyboard.press("c", { delay: 100 }); // Code.
   await page.waitForFunction(() => document.getElementById("lcd").textContent.includes("0100>NOP"), null, { timeout: 15000 });
   await page.waitForTimeout(1200); // The title goes.
