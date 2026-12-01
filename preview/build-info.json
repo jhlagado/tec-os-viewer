@@ -1,10 +1,10 @@
 {
   "publication": "firmware-preview",
-  "viewerCommit": "79bcd8cf33291ac977a543f905176b753eacefaf",
-  "firmwareCommit": "acf870ab14d09eff2883196d7f465d466b3daac6",
+  "viewerCommit": "50efcb50927e949b6bb90075af3ca78746ee5d0b",
+  "firmwareCommit": "b6b701f2b997b637629c8d17d59fdc7d0d29a97f",
   "firmwareAbi": 6,
   "firmwareAbiMinor": 3,
-  "firmwareSha256": "9d67cb6038bff799d1c80a093269906befacdf897e1fd664d06f2d6061bbcda9",
+  "firmwareSha256": "c845b0e2a8034f6e5082e90b7e8d3d6ed6b78131ad9fb44b0233c50cdc0f4d57",
   "storageNamespace": "tecos-preview-abi6-57cdf45a1421",
   "components": {
     "TAS.COM": {
@@ -12,11 +12,11 @@
       "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
     },
     "TBUG.SVC": {
-      "commit": "129bee8882c9d040b63303d86022f81d04a505b0",
+      "commit": "2fcf4884e5ff2266da2285c126ab3a04f7e5c3fc",
       "sha256": "1eec6112e2bd02167565145cf22bfec3dd689447af9db8f6d305e3c121f39e85"
     },
     "TBUG.HLP": {
-      "commit": "129bee8882c9d040b63303d86022f81d04a505b0",
+      "commit": "2fcf4884e5ff2266da2285c126ab3a04f7e5c3fc",
       "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
     },
     "TED.COM": {
@@ -36,19 +36,19 @@
       "sha256": "427b0275aecf98f1eacdca89a39c25c47a7ef69f6e2cf63b5a011f61a87ae359"
     },
     "MON3.SVC": {
-      "commit": "bc41a1aa6a2c259dc7557a9550574d79c89f6181",
+      "commit": "5af91611249f7c36a2612855942dd45cb911290c",
       "sha256": "a42896ae72eb8b3762721abeace9aa17f016a55bc1fc7d44c26876839eb5cf33"
     },
     "MRUN.COM": {
-      "commit": "bc41a1aa6a2c259dc7557a9550574d79c89f6181",
+      "commit": "5af91611249f7c36a2612855942dd45cb911290c",
       "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
     }
   },
-  "starterRecipeSha256": "bcb0e865806b8a4de361caea96ba22c19d2b5a1b57692bc8fcdc54627590733c",
+  "starterRecipeSha256": "e6b96ce9e5fc5b4d1c015f6de9351569375920d0577017568783221be88f2b55",
   "payloads": {
     "index.html": {
-      "bytes": 738246,
-      "sha256": "cc6f197bef94168f6f4e1f7c6ef9c25185de300f4173e658420c9a1c72586aba"
+      "bytes": 738066,
+      "sha256": "8a2b789521db253a51fd4db89e5becad7fa623b0ed35836af3030fe8a4c5ccc1"
     }
   }
 }
