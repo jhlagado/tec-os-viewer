@@ -636,7 +636,7 @@ function cardInfo() {
 function liveDrives(m) {
   const at = m.symbols.get("DRVIDX");
   const pos = m.symbols.get("STPOS");
-  // TNMOUNT removes the old selection before publishing the new one. A frame
+  // TN_MOUNT removes the old selection before publishing the new one. A frame
   // may end between those writes: treating that transient zero as a finished
   // unmount can move the file selector to another drive. Use the input-wait
   // boundary for the live mapping; a failed flush can still leave dirty data.

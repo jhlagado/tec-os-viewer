@@ -75,7 +75,7 @@ export const STARTUP_CYCLES = 40_000_000;
  * held stays down once something has
  * read it without Tecos's scan taking
  * it, as TBUG reads the matrix through
- * TNKEYS. Tecos's own scan takes a key
+ * TN_KEYS. Tecos's own scan takes a key
  * well within it.
  */
 export const SEEN_CYCLES = 200_000;
@@ -232,7 +232,7 @@ export function pumpKeys(m, hold = HOLD_CYCLES, startupHold = STARTUP_CYCLES) {
   // Ctrl+Esc held while a program runs, or a key held in TBUG.
   if (matrix && head.down && !head.up && head.held) return;
   if (matrix && head.down && m.videoConsole()) {
-    // A reader of its own, such as TBUG through TNKEYS, reads the matrix
+    // A reader of its own, such as TBUG through TN_KEYS, reads the matrix
     // without Tecos's scan taking the key: a key it has read lifts a
     // short while after, and one it has read as up moves the queue on.
     // KBLAST already holding the key when it went down is a key Tecos
