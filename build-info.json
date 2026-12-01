@@ -1,9 +1,9 @@
 {
-  "viewerCommit": "7af5940532625a6216faeec5c779e8fddc2a7fbd",
-  "firmwareCommit": "6301375cf84869d72fdf914959cdb9562ac2adf7",
+  "viewerCommit": "79bcd8cf33291ac977a543f905176b753eacefaf",
+  "firmwareCommit": "acf870ab14d09eff2883196d7f465d466b3daac6",
   "firmwareAbi": 6,
-  "firmwareAbiMinor": 2,
-  "firmwareRomSha256": "d298246b09946ed7b23cab676ffd4feb188dfa7ce6e36a76b77848bdcc659d67",
+  "firmwareAbiMinor": 3,
+  "firmwareRomSha256": "9d67cb6038bff799d1c80a093269906befacdf897e1fd664d06f2d6061bbcda9",
   "publication": "standalone-demo",
   "storageNamespace": "tecos",
   "components": {
@@ -12,11 +12,11 @@
       "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
     },
     "TBUG.SVC": {
-      "commit": "ae9049cdd381698789e60371d118f35bc40edc1c",
-      "sha256": "2fe8f00071d82a1164bec4bc48f94af0273d9bc4709e0f355f0940e50fbd5037"
+      "commit": "129bee8882c9d040b63303d86022f81d04a505b0",
+      "sha256": "1eec6112e2bd02167565145cf22bfec3dd689447af9db8f6d305e3c121f39e85"
     },
     "TBUG.HLP": {
-      "commit": "ae9049cdd381698789e60371d118f35bc40edc1c",
+      "commit": "129bee8882c9d040b63303d86022f81d04a505b0",
       "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
     },
     "TED.COM": {
@@ -44,7 +44,7 @@
       "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
     }
   },
-  "starterRecipeSha256": "850d446404249fd82ada67adda40950c3bbb2e9aa0bbcb5d242707fed4d6f5d6",
+  "starterRecipeSha256": "bcb0e865806b8a4de361caea96ba22c19d2b5a1b57692bc8fcdc54627590733c",
   "payloads": {
     ".nojekyll": {
       "bytes": 0,
@@ -55,8 +55,8 @@
       "sha256": "6f0e2a6ac05068c54d7d82d92e437dadab46012bbafe641246bf429d88fb07e9"
     },
     "index.html": {
-      "bytes": 738031,
-      "sha256": "1ce731dadf4ced30572491ee008938867d53b0b60a2321b9008fcbc8612e9979"
+      "bytes": 738147,
+      "sha256": "634d723d085148eb6ee8cd40d7139da3b05118d51cbca115de228dfea285b63d"
     }
   }
 }
