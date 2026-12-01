@@ -1,10 +1,10 @@
 {
   "publication": "firmware-preview",
-  "viewerCommit": "fd1f566c9ecb97bfde1f4d249a42cec38e4f7e20",
-  "firmwareCommit": "aecbfcd2179ebe8c7193663ced5b4a3cd33a97b3",
+  "viewerCommit": "6832b12106da2b6b67c2099b501b3f6a23e7da8b",
+  "firmwareCommit": "46283a05864d13c07493750bc6dab0b978caf8f3",
   "firmwareAbi": 6,
   "firmwareAbiMinor": 4,
-  "firmwareSha256": "0d784a842769667035a0a7b2e82e2b18c9475c1e669b44e67ca16a39a70e86d8",
+  "firmwareSha256": "9a5974c17634d54c0bdde1c1ea1d438881c8e588f9deea7d68234af65bcdfbea",
   "storageNamespace": "tecos-preview-abi6-57cdf45a1421",
   "components": {
     "TAS.COM": {
@@ -12,43 +12,43 @@
       "sha256": "5ece0881a40a71b98b21f97a46e3ce79746b7246cd04a71b7a9771a84c730961"
     },
     "TBUG.SVC": {
-      "commit": "d148303203da90923ae5d95326e5ed8e1e45336d",
-      "sha256": "1158b29b632d1bb97ad86805099934144235ee076a762d48a7724baca728d927"
+      "commit": "560b97e9d54e35c9d96bfa8c5d1facc68279e689",
+      "sha256": "cc862d9eebbbf39805238c3c75ddef575ae594b55733358f1b328b79c9bcaf4e"
     },
     "TBUG.HLP": {
-      "commit": "d148303203da90923ae5d95326e5ed8e1e45336d",
-      "sha256": "384420af6e7168542de7ae0c77393e353cd4d8e969c9c94dd6cebfaaee3fa2df"
+      "commit": "560b97e9d54e35c9d96bfa8c5d1facc68279e689",
+      "sha256": "fc1c3cb6ec8fee4175f7582758b5000c9fc8909070f4a362f5abab0fadd7db6f"
     },
     "TED.COM": {
       "commit": "716ce039f2c15a3fd6e4ffaca3f631f8ad93f08b",
       "sha256": "18c247a308982fa0d9b2bf673fb18a43357cd65a54798995f03b7c7da63ec836"
     },
     "BAZ.COM": {
-      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
+      "commit": "4701e7cf74ebda9858d1d08897cba530fc6be4c1",
       "sha256": "5dd7c7a94016a177bb9fa23431e4eb0fb69b7c9743ea25ee8de1fa28086d1387"
     },
     "BAZC.COM": {
-      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
-      "sha256": "27649bc0946a070f3d39ac5155de1cb5e51974b5811f7d8d58ac563c2cb7b972"
+      "commit": "4701e7cf74ebda9858d1d08897cba530fc6be4c1",
+      "sha256": "0a09903a7a3e5cf38873c60e5f9950ec82c557f72eb9d22c05e9301427ecf0d5"
     },
     "BAZC.RTL": {
-      "commit": "5ddbc30e7adcd7050323f3fa7593d6492728a42b",
+      "commit": "4701e7cf74ebda9858d1d08897cba530fc6be4c1",
       "sha256": "427b0275aecf98f1eacdca89a39c25c47a7ef69f6e2cf63b5a011f61a87ae359"
     },
     "MON3.SVC": {
-      "commit": "5af91611249f7c36a2612855942dd45cb911290c",
-      "sha256": "a42896ae72eb8b3762721abeace9aa17f016a55bc1fc7d44c26876839eb5cf33"
+      "commit": "d8b166657f7a04edc146f145d469042e2d260311",
+      "sha256": "9368be525c91208cfe20364a4bd4e848082cd61d606ad69c796e951ed65f0058"
     },
     "MRUN.COM": {
-      "commit": "5af91611249f7c36a2612855942dd45cb911290c",
+      "commit": "d8b166657f7a04edc146f145d469042e2d260311",
       "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
     }
   },
-  "starterRecipeSha256": "1cdef2e9ee90cd3bf6c2657049e8faf8b343e44507e885c0ef48f4c1802f048b",
+  "starterRecipeSha256": "1d49b481dfab00af63155cd406d2a127e10347e9234229e21d8388bcbad1ad2f",
   "payloads": {
     "index.html": {
-      "bytes": 744497,
-      "sha256": "9827f01ab630fb4be39c1dbfbac5298eff8cf4ca9038240b780cfdad06e3237d"
+      "bytes": 744641,
+      "sha256": "cebfca8fb1cadb2d04f8e02f043dd9de4e69760a0dea6dabb86525a51d2982e5"
     }
   }
 }
