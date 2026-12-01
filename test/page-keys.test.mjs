@@ -16,6 +16,13 @@ test("Page Up, Page Down, Home and End are xterm's sequences by serial, and Fn w
   }
 });
 
+test("} ] ` and ~ are Fn with the key after Z, period, quote and backslash on the matrix, and themselves by serial", () => {
+  for (const [ch, key] of [["}", 0x3e], ["]", 0x11], ["`", 0x0e], ["~", 0x3f]]) {
+    assert.deepEqual(keyInput({ key: ch }, true), { text: ch, via: "matrix", key, mod: 2 }, ch);
+    assert.deepEqual(keyInput({ key: ch }, false), { text: ch, via: "serial" }, `${ch} by serial`);
+  }
+});
+
 test("Shift with an arrow is ESC [ 1 ; 2 and its letter by serial, and Shift with the arrow key on the matrix; a plain arrow is as before", () => {
   for (const [k, letter, arrow] of [["ArrowUp", "A", 3], ["ArrowDown", "B", 4], ["ArrowLeft", "D", 5], ["ArrowRight", "C", 6]]) {
     assert.deepEqual(keyInput(key(k, { shiftKey: true }), false), { text: `\x1b[1;2${letter}`, via: "serial" }, `Shift+${k} by serial`);
