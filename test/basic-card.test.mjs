@@ -201,7 +201,7 @@ test("in the page's machine, DEL erases a file, as ERA does", { timeout: 300_000
   assert.equal(m.text(mark), "del times.bas\r\r\nA:SYSTEM>", "DEL says nothing, as ERA");
   mark = m.output.length;
   keys(m, "dir times.bas\r", "DIR", () => m.ready() && /A:SYSTEM>$/.test(m.text(mark)));
-  assert.match(m.text(mark), /No file/i, "DIR finds no TIMES.BAS");
+  assert.match(m.text(mark), /\b0 files, /, "DIR finds no TIMES.BAS: 0 files");
   assert.ok(names(image).includes("SAMPLE.ASM"), "the other files stay");
   assert.deepEqual(m.violations, []);
 });
