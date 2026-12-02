@@ -1,7 +1,7 @@
 {
   "publication": "firmware-preview",
-  "viewerCommit": "887e792f5d9de0979bbfa164a214ae6287b9cdf7",
-  "firmwareCommit": "a6417c948f420d8d44347f379d862ea23e605a48",
+  "viewerCommit": "ca205b79c36a9c23be4151b596755025bb4c10ec",
+  "firmwareCommit": "e606bd1eb2043989e21ea475fb7addb245b4fdc0",
   "firmwareAbi": 6,
   "firmwareAbiMinor": 4,
   "firmwareSha256": "7a3727a2252c5d7481a4bccdc809b2b59b71084d9f8c5a7d5a97f11cabd6ae51",
@@ -48,7 +48,7 @@
   "payloads": {
     "index.html": {
       "bytes": 744901,
-      "sha256": "db3385b48818b20de63fb28ebdb177b0a3d027c999db1dd5966bce192caeee7c"
+      "sha256": "0904c1f47951a720ed3b3e7ab570a3a0b0568b195d796bd0b20b601dba37ece8"
     }
   }
 }

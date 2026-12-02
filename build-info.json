@@ -1,6 +1,6 @@
 {
-  "viewerCommit": "887e792f5d9de0979bbfa164a214ae6287b9cdf7",
-  "firmwareCommit": "a6417c948f420d8d44347f379d862ea23e605a48",
+  "viewerCommit": "ca205b79c36a9c23be4151b596755025bb4c10ec",
+  "firmwareCommit": "e606bd1eb2043989e21ea475fb7addb245b4fdc0",
   "firmwareAbi": 6,
   "firmwareAbiMinor": 4,
   "firmwareRomSha256": "7a3727a2252c5d7481a4bccdc809b2b59b71084d9f8c5a7d5a97f11cabd6ae51",
@@ -56,7 +56,7 @@
     },
     "index.html": {
       "bytes": 744802,
-      "sha256": "4898df961bc7d02ad99b621f7ada50e869efca57dfa02f8cb906fb6cbb6bd161"
+      "sha256": "7e28818afcf5da336c93dbd5903169e3284393d1387f80b3659d9133c470fafc"
     }
   }
 }
