@@ -224,7 +224,26 @@ let last = performance.now();
 let cyclesWindow = 0;
 let windowStart = last;
 
+// A visible page runs the machine from animation frames. A hidden page, a
+// background tab, a minimised window or one on another desktop, gets none,
+// so a worker's timer runs it there instead and the machine keeps time.
+let looping = false;
+const ticker = new Worker(URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 20);"], { type: "text/javascript" })));
+ticker.onmessage = () => {
+  if (looping && document.hidden) advance(performance.now());
+};
+
 function frame(now) {
+  advance(now);
+  requestAnimationFrame(frame);
+}
+
+function startLoop() {
+  looping = true;
+  requestAnimationFrame(frame);
+}
+
+function advance(now) {
   const m = state.machine;
   const dt = Math.min(100, now - last);
   last = now;
@@ -261,7 +280,6 @@ function frame(now) {
   }
   refreshGuestStatus();
   refreshCopyAvailability();
-  requestAnimationFrame(frame);
 }
 
 function refreshGuestStatus() {
@@ -851,6 +869,6 @@ const startup = lifecycle(async () => {
   await powerOnNow(initialOptions);
   await persistence.autosave();
   refreshCard();
-  requestAnimationFrame(frame);
+  startLoop();
 
 }).catch(err => fileProblem(`Startup failed: ${err.message}`, "startup"));
