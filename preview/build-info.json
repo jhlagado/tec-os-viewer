@@ -1,7 +1,7 @@
 {
   "publication": "firmware-preview",
-  "viewerCommit": "6b6e7e1ba1a16445cad50a86f3fe4cccfd367c2c",
-  "firmwareCommit": "805be87ff758714db3d59b9bf2779648ae03fe2a",
+  "viewerCommit": "8011f047e784d10ef85a7933a78094f97b2eb814",
+  "firmwareCommit": "3f77717e7a585bb2fd21071aa38c54c98ecb4085",
   "firmwareAbi": 6,
   "firmwareAbiMinor": 4,
   "firmwareSha256": "35345e46de097f10bdcafb9414c4553e1312bff8c86365b801b811d817aa2e7d",
@@ -44,11 +44,11 @@
       "sha256": "ac74f36b81f9a96d1e5840bb0042403394e812f335ba256250342243fb54a1ea"
     }
   },
-  "starterRecipeSha256": "9bb077d90127845f029ae768311817f1af718b47835ef96564cecc9c2768055f",
+  "starterRecipeSha256": "0ad7f586c4ce3e6fb89fcba63252032f9cd20af3ce59c05d19524e607af7d2b7",
   "payloads": {
     "index.html": {
-      "bytes": 768861,
-      "sha256": "13e1ee37a6269f848e789502a0f0bc65589995b0a4f64ec8acca4262b4ce24a0"
+      "bytes": 766325,
+      "sha256": "56ddcfbc62dd74f2b90ac674b3074c99ce6422d324e8f0f5f65e01b87b09fff0"
     }
   }
 }
