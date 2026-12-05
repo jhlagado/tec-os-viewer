@@ -42,7 +42,7 @@ and inside the page. Tecos builds one card, and the page runs it: the starter
 card, 14 MiB, of six volumes on three drives: SYSTEM on A:, WORK (8 MiB,
 empty, the work disk) on B:, and the themed volumes ASM, BASIC, MON3 and
 GAMES, which `CD A:NAME` puts on A:; C: is a spare drive. Every A: volume
-carries the core set, `STARTUP.CMD`, `SHELL.SVC`, `GLCD.SVC`, `TED.COM`,
+carries the core set, `STARTUP.CMD`, `SHELL.SVC`, `VDP.SVC`, `TED.COM`,
 `TBUG.SVC`, `TBUG.HLP` and `TAS.COM`, plus its theme's files. SYSTEM adds
 `BAZC.COM`, `BAZC.RTL`, `BAZ.COM`, `MON3.SVC`, `SAMPLE.ASM` and `TIMES.BAS`;
 ASM adds `SAMPLE.ASM`, `DEMO.ASM` and `HELLO3.ASM`; BASIC adds BAZC

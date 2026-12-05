@@ -39,9 +39,9 @@ export function pageHarness(image, overrides = {}) {
     loadRom: async () => ({ rom: new Uint8Array(), symbols: new Map() }),
     Machine: class { constructor(options) { Object.assign(this, createMachine(), { options }); } },
     appendSerial: text => messages.push(text), refreshCard() {}, refreshFiles() {},
-    resetKeys() {}, localStorageSet() {}, Blob,
+    resetKeys() {}, localStorageSet() {}, Blob, Worker: class {},
     URL: {
-      createObjectURL(blob) { downloads.push(blob); return `blob:test-${downloads.length}`; },
+      createObjectURL(blob) { if (blob.type === 'text/javascript') return 'blob:ticker'; downloads.push(blob); return `blob:test-${downloads.length}`; },
       revokeObjectURL(url) { revoked.push(url); },
     },
     document: { createElement(tag) {

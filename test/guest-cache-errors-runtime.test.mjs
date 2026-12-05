@@ -158,13 +158,13 @@ caseTest('actual status-only and custom-hook waits cannot become default-input o
   assert.equal(f.observations.slice(mark).filter(row => row.kind === 'default input').length, 0);
 });
 
-for (const callback of ['write-error', 'escape']) caseTest(`actual UC1 reporter callback ${callback} cannot erase or fabricate guest facts`, async register => {
-  const p = failureProgram({ callback }), { f, entry, oldCard, allow, refuse } = await failedData(p, { measureStack: true, board: 'uc1' }, register);
-  at(f, p.afterPending, 'pending notice before UC1 installation');
-  at(f, p.afterInstall, 'public UC1 driver installation'); assert.equal(f.m.cpu.cpu.a, 0); assert.equal(word(f, s.GLVEC), p.table);
-  at(f, p.afterDriver, 'ordinary output activates UC1 without an armed callback'); assert.equal(physical(f, 'CONMOD'), 3);
+for (const callback of ['write-error', 'escape']) caseTest(`actual CRT reporter callback ${callback} cannot erase or fabricate guest facts`, async register => {
+  const p = failureProgram({ callback }), { f, entry, oldCard, allow, refuse } = await failedData(p, { measureStack: true, board: 'crt' }, register);
+  at(f, p.afterPending, 'pending notice before CRT installation');
+  at(f, p.afterInstall, 'public CRT driver installation'); assert.equal(f.m.cpu.cpu.a, 0); assert.equal(word(f, s.VDVEC), p.table);
+  at(f, p.afterDriver, 'ordinary output activates CRT without an armed callback'); assert.equal(physical(f, 'CONMOD'), 1);
   assert.equal(word(f, s.VPUTV), p.hook); assert.equal(f.m.cpu.hardware.memory[p.callbackCount], 0);
-  at(f, p.beforeRecovery, 'guest arms the one-shot UC1 callback');
+  at(f, p.beforeRecovery, 'guest arms the one-shot CRT callback');
   assert.equal(f.m.cpu.hardware.memory[p.once], 1); f.resetTracking();
   const guard = f.m.cpu.hardware.memory.slice(s.HKGRD, s.HKGRD + 2); allow();
   f.run(() => f.m.pc === s.HKNCLR && (f.m.cpu.cpu.h << 8 | f.m.cpu.cpu.l) === s.HKOKMSG && physical(f, 'HKERR') === 2 && physical(f, 'HKCNT') === 0, 'actual pending-resolution branch before callback');

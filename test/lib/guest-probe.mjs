@@ -92,7 +92,7 @@ async function fixture({ board = 'serial', fixtureProgram = null, observe = true
   assert.equal(sha(actualShell), shellProfile.paddedFileSha256);
   assert.equal(sha(actualShell.subarray(0, shellProfile.fileBytes)), shellProfile.fileSha256);
   const m = new Machine({ rom, symbols, sdImage: image, ...memoryProfile,
-    tms: board === 'matrix', matrix: board === 'matrix' || board === 'uc1', glcd: false, clock: new Date('2026-01-01T12:00:00Z') });
+    tms: board === 'matrix', matrix: board === 'matrix' || board === 'crt', glcd: false, clock: new Date('2026-01-01T12:00:00Z') });
   const observer = new GuestCacheObserver(m, binding, memoryProfile, image);
   assert.equal(observer.status().supported, true);
   const observations = []; let steps = 0, purityChecks = 0, workerLowest = s.HKSTKT, maxDepth = 0, workerSamples = 0, callbackEntries = 0, nestedEntries = [];

@@ -1,6 +1,6 @@
 // Load older cards in Chromium. Replace
 // PICO.SVC and its startup line with
-// CON PICO 40 after SHELL.SVC's, then
+// CON VDP 40 after SHELL.SVC's, then
 // check A:SYSTEM> and the stored image. Reject
 // .DRV cards. A card stored before the
 // shell gets the starter card's
@@ -51,12 +51,12 @@ async function picoSvcCard() {
 
 /**
  * Make a pre-service card with GLCD.DRV
- * and PICO.DRV instead of GLCD.SVC.
+ * and PICO.DRV instead of VDP.SVC.
  */
 async function driverCard() {
   const image = await card();
   const a = driveA(image);
-  a.erase("GLCD.SVC");
+  a.erase("VDP.SVC");
   a.write("GLCD.DRV", Uint8Array.of(0xc9));
   a.write("PICO.DRV", Uint8Array.of(0xc9));
   a.write("STARTUP.CMD", startupFile("GLCD.DRV"));
@@ -132,7 +132,7 @@ export async function legacyCardUpgrade(t) {
   const old = await picoSvcCard();
   const want = old.slice();
   assert.equal(prepareCard(want, "tms", "40").problem, null);
-  assert.equal(startup(want), "SHELL.SVC\nCON PICO 40\nUSER 0\n", "Node's reading: the PICO.SVC line gone, SHELL.SVC then CON PICO 40 first");
+  assert.equal(startup(want), "SHELL.SVC\nCON VDP 40\nUSER 0\n", "Node's reading: the PICO.SVC line gone, SHELL.SVC then CON VDP 40 first");
 
   const upgraded = await open(browser, url, old, "tms", "40");
   // The shell runs the startup file's
@@ -157,9 +157,12 @@ export async function legacyCardUpgrade(t) {
   await upgraded.context.close();
 
   const drv = await driverCard();
-  const words = cardProblem(drv, "glcd");
+  // The GLCD's console is the ROM's and
+  // needs no file, so the VDP is the
+  // display a .DRV card can't drive.
+  const words = cardProblem(drv, "tms");
   assert.match(words ?? "", /older Tecos: this ROM doesn't load GLCD\.DRV/, "Node's reading");
-  const refused = await open(browser, url, drv, "glcd", "80");
+  const refused = await open(browser, url, drv, "tms", "80");
   await refused.page.waitForFunction((w) => document.getElementById("serial").textContent.includes(`[${w}]`), words, { timeout: 60_000 });
   assert.deepEqual(refused.errors, []);
   await refused.context.close();
@@ -190,7 +193,7 @@ export async function preShellUpgrade(t) {
   assert.equal(prepared.problem, null);
   assert.match(prepared.note ?? "", /^This card is from before the shell: the page gave it the starter card's SHELL\.SVC and MON3\.SVC/);
   for (const name of ["SHELL.SVC", "MON3.SVC"]) assert.equal(filesOf(want, "A")[name], filesOf(starter, "A")[name], `the starter's ${name}`);
-  assert.equal(startup(want), "SHELL.SVC\nCON PICO 40\n");
+  assert.equal(startup(want), "SHELL.SVC\nCON VDP 40\n");
   assert.deepEqual(userFiles(want), userFiles(old), "every other file on A: and B: as it was");
 
   const opened = await open(browser, url, old, "tms", "40");

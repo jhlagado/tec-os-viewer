@@ -47,12 +47,15 @@ function outputCallback(c, kind) {
 }
 
 
-// A complete tiny in-memory UC1 driver. The reporter reaches VPUT through
-// its actual private BCONOUT/VTOUT path; the callback delegates normal draws.
+// A complete tiny in-memory CRT: driver: UC1:'s table is the ROM's GLCD
+// console (KD-485), so TN_DRVR takes CRT: alone. The reporter reaches VPUT
+// through its actual private BCONOUT/VTOUT path; the callback delegates
+// normal draws. CRT: may call the page function, which does nothing here.
 function memoryDriver(c) {
   c.label('table');
-  for (const name of ['hook', 'memoryGet', 'memoryClear', 'memoryRestore', 'memoryRead', 'memoryWrite']) c.pointer(name);
-  c.emit(0, 0, 40, 4);
+  for (const name of ['hook', 'memoryGet', 'memoryClear', 'memoryRestore', 'memoryRead', 'memoryWrite', 'memoryPage']) c.pointer(name);
+  c.emit(40, 4);
+  c.label('memoryPage'); c.emit(0xc9);
   c.label('cell'); c.emit(0xf5); c.address(0x21, 'screen'); c.emit(0x11, 40, 0, 0x78, 0xb7); c.relative(0x28, 'cellColumn');
   c.label('cellRow'); c.emit(0x19, 0x3d); c.relative(0x20, 'cellRow');
   c.label('cellColumn'); c.emit(0x06, 0, 0x09, 0xf1, 0xc9);
@@ -73,8 +76,8 @@ export function failureProgram({ warm = false, callback = null } = {}) {
   else {
     c.mode(0); c.info(); c.label('afterPending');
     if (callback) {
-      c.address(0x21, 'table'); c.emit(0x06, 3, 0x0e, 12, 0xcd, s.TEC_SVC & 255, s.TEC_SVC >> 8); c.label('afterInstall');
-      c.emit(0x3a, 3, 0, 0xe6, 0xfc, 0xf6, 3, 0x32, 3, 0);
+      c.address(0x21, 'table'); c.emit(0x06, 1, 0x0e, 12, 0xcd, s.TEC_SVC & 255, s.TEC_SVC >> 8); c.label('afterInstall');
+      c.emit(0x3a, 3, 0, 0xe6, 0xfc, 0xf6, 1, 0x32, 3, 0);
       c.emit(0x1e, 13); c.bdos(2); c.label('afterDriver');
       c.emit(0x3e, 1); c.address(0x32, 'once'); c.label('beforeRecovery');
     }

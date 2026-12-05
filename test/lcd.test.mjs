@@ -114,7 +114,7 @@ test('repeated state updates do not restart 500ms cursor phases', () => {
 test('the actual page frame advances LCD blink while guest execution is paused', () => {
   const c = canvas(), r = createLcdRenderer(c); r.update({ lcd: blank(), lcdState: { cursorBlink: true } }, 0);
   const source = readFileSync(new URL('../src/main.mjs', import.meta.url), 'utf8');
-  const start = source.indexOf('function frame('), fn = source.slice(start, source.indexOf('\n}\n', start) + 3);
+  const body = (name) => { const start = source.indexOf(`function ${name}(`); return source.slice(start, source.indexOf('\n}\n', start) + 3); }, fn = body('frame') + body('advance');
   const context = { state: { machine: { step() { throw Error('paused CPU executed'); } }, running: false }, last: 0, cyclesWindow: 0, windowStart: 0, lcdRenderer: r, refreshGuestStatus() {}, refreshCopyAvailability() {}, requestAnimationFrame() {} };
   runInNewContext(fn + '\nthis.frame=frame;', context); context.frame(500);
   glyph(c.image, 0, 0, Array(8).fill(0));

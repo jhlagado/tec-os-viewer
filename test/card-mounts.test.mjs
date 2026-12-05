@@ -70,13 +70,19 @@ test("a reset with GAMES on A keeps GAMES and its own startup, and CD A:SYSTEM b
   t.after(() => browser.close());
   const { context, page, errors } = await open(browser, `http://127.0.0.1:${server.address().port}/`, await card(), "tms", "40");
   const shellPrompt = (name) => page.waitForFunction((n) => globalThis.tecos.screen().some((l) => new RegExp(`^A:${n}>\\s*$`).test(l)), name, { timeout: 60_000 });
-  // After a reset, the startup is done when its last line, GLCD.SVC,
-  // has been echoed and the bare prompt is the screen's last line. The
+  // The VDP's console is VDP.SVC, so a
+  // reset's banner and startup lines go
+  // to the serial terminal until the
+  // last line, VDP.SVC, takes the console.
+  // After a reset, the startup is done when that line has been echoed
+  // there and the bare prompt is alone on the screen VDP.SVC cleared:
+  // until it is in, the screen is the one from before the reset. The
   // CCP prints a bare prompt before each startup line's echo too, and a
   // key typed then is lost to the warm boot that ends the service's load.
   const startupDone = (name) => page.waitForFunction((n) => {
+    const serial = document.getElementById("serial").textContent;
     const lines = globalThis.tecos.screen().filter((l) => l.trim() !== "");
-    return lines.some((l) => l.startsWith(`A:${n}>GLCD.SVC`)) && new RegExp(`^A:${n}>\\s*$`).test(lines.at(-1) ?? "");
+    return serial.slice(serial.lastIndexOf("[reset]")).includes(`A:${n}>VDP.SVC`) && lines.length === 1 && new RegExp(`^A:${n}>\\s*$`).test(lines[0]);
   }, name, { timeout: 60_000 });
   await shellPrompt("SYSTEM");
   await page.click("#tms");
@@ -86,7 +92,10 @@ test("a reset with GAMES on A keeps GAMES and its own startup, and CD A:SYSTEM b
 
   await page.click("#reset");
   // The boot banner names A:'s volume, A: GAMES, which no command before the reset prints.
-  await page.waitForFunction(() => globalThis.tecos.screen().some((l) => /^A: GAMES\s*$/.test(l)), null, { timeout: 60_000 });
+  await page.waitForFunction(() => {
+    const serial = document.getElementById("serial").textContent;
+    return /^A: GAMES\s*$/m.test(serial.slice(serial.lastIndexOf("[reset]")));
+  }, null, { timeout: 60_000 });
   await startupDone("GAMES");
   assert.match(await page.locator("#cardinfo").textContent(), /A: GAMES/, "reset retains the changed selection");
   await page.click("#tms");

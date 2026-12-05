@@ -100,7 +100,7 @@ test("text round-trips through the card, and everything else comes back byte for
     ["LIST.PRN", bytes("page 1\npage 2\f\n")],
     ["PRINT.DAT", bytes("ABCDEFGH\x0a12345678")],
     ["PROG.HEX", bytes(":0300000000C9C977\n:00000001FF\n")],
-    ["STARTUP.CMD", bytes("GLCD.SVC\n")],
+    ["STARTUP.CMD", bytes("VDP.SVC\n")],
     ["TOKEN.BAS", bytes("\xff\x0a\x00\x91\x20\x22HI\x22\x00\x00\x00\x1a\x0d\x0a")],
     ["WORD.DOC", bytes("\xd0\xcf\x11\xe0\x0a\x00\x00\x1a\x0d")],
     ["TED.COM", bytes("\xc3\x00\x01")],

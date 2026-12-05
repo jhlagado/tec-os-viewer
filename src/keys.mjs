@@ -23,11 +23,13 @@
 // that reads the matrix itself.
 //
 // Until Tecos's startup is over a key
-// waits as before: on the GLCD board
+// waits as before: on the VDP board
 // the matrix becomes the console only
-// when STARTUP.CMD's GLCD.SVC line has
-// run, and the shell runs that line
-// after the ROM has taken SHELL.SVC.
+// when STARTUP.CMD's CON VDP line has
+// loaded VDP.SVC, and the shell runs
+// that line after the ROM has taken
+// SHELL.SVC. The GLCD board's console
+// is the ROM's own from the banner.
 // Startup is over at the first console
 // read that waits for a key, once the
 // ROM has taken STARTUP.CMD's first
@@ -38,7 +40,7 @@
 // while the ROM reads STARTUP.CMD or
 // a service installs. A status poll
 // doesn't count: the ROM polls before
-// GLCD.SVC is in. The mark is cleared
+// VDP.SVC is in. The mark is cleared
 // when the CPU reaches COLD, as a reset
 // or a program's cold boot does, when
 // the page resets the machine, and when
@@ -52,7 +54,7 @@
 // over. So on CON TTY or CON BAT a key
 // still waiting for startup is let go
 // after STARTUP_CYCLES. By then the
-// GLCD board has long had UC1: as its
+// VDP board has long had CRT: as its
 // console.
 //
 // While a program has EXPAND 1 in the

@@ -22,9 +22,11 @@
 // CRT: MON3.SVC records the matrix keys
 // it reads as Tecos's scan does, so
 // HELLO3 takes 1 then Esc, and EXIT
-// reaches A>. On CRT:, and on the GLCD
+// reaches A>. On CRT:, on the GLCD
+// board, whose console is the ROM's
+// UC1: from the banner, and on the VDP
 // board before the shell has run
-// STARTUP.CMD's GLCD.SVC line, the
+// STARTUP.CMD's CON VDP line, the
 // page's keys wait for Tecos's scan
 // and none is let go: typed ahead
 // while TAS builds DEMO, or typed while
@@ -269,11 +271,17 @@ test("on CRT: keys typed ahead while TAS builds DEMO wait for Tecos's scan", { t
   assert.deepEqual(fates(m, 2_000_000_000), Array(text.length).fill("read"), "every key read by Tecos");
 });
 
-test("on the GLCD board, keys typed while it starts wait for Tecos's scan", { timeout: 300_000 }, async () => {
-  const m = power(await card(recipeOn("MON3")), "glcd", 40);
+// The GLCD board's console is the ROM's
+// UC1: from the banner; the VDP board's
+// is serial until the shell runs
+// STARTUP.CMD's CON VDP line.
+const STARTING = [["GLCD", "glcd", "UC1:"], ["VDP", "pico", "CRT:"]];
+
+for (const [name, board, console] of STARTING) test(`on the ${name} board, keys typed while it starts wait for Tecos's scan`, { timeout: 300_000 }, async () => {
+  const m = power(await card(recipeOn("MON3")), board, 40);
   m.enqueueInput("DIR\r", "matrix");
   assert.deepEqual(fates(m, 200_000_000), ["read", "read", "read", "read"], "every key read by Tecos");
-  assert.ok(m.videoConsole(), "UC1: is the console");
+  assert.ok(m.videoConsole(), `${console} is the console`);
 });
 
 test("on CRT: HELLO3 takes the page's 1 then Esc, and EXIT reaches A>", { timeout: 300_000 }, async () => {
@@ -299,7 +307,7 @@ test("on CRT: HELLO3 takes the page's 1 then Esc, and EXIT reaches A>", { timeou
 });
 
 test("under CON TTY from STARTUP.CMD, at MON3> before anything is typed, a screen key is let go and EXIT on serial reaches A>", { timeout: 300_000 }, async () => {
-  const m = power(await startupCard("SHELL.SVC", "GLCD.SVC", "CON TTY", "MON3.SVC"), "pico", 40);
+  const m = power(await startupCard("SHELL.SVC", "VDP.SVC", "CON TTY", "MON3.SVC"), "pico", 40);
   runPage(m, () => /(?<!:)MON3>$/.test(m.text()), "MON3> from STARTUP.CMD");
   assert.ok(!m.videoConsole(), "CON: is TTY:");
   const down = watchKeys(m);
@@ -312,7 +320,7 @@ test("under CON TTY from STARTUP.CMD, at MON3> before anything is typed, a scree
 });
 
 test("with STARTUP.CMD ending in CON TTY, a screen key at the first prompt is let go and DIR behind it runs", { timeout: 300_000 }, async () => {
-  const m = power(await startupCard("SHELL.SVC", "GLCD.SVC", "CON TTY"), "pico", 40);
+  const m = power(await startupCard("SHELL.SVC", "VDP.SVC", "CON TTY"), "pico", 40);
   runPage(m, () => m.ready(), "the first prompt");
   assert.ok(!m.videoConsole(), "CON: is TTY:");
   const down = watchKeys(m);
@@ -324,14 +332,14 @@ test("with STARTUP.CMD ending in CON TTY, a screen key at the first prompt is le
   assert.equal(down.size, 0, "no matrix key held");
 });
 
-test("on the GLCD board, keys typed while it starts wait for Tecos's scan when STARTUP.CMD is late in A:'s directory", { timeout: 300_000 }, async () => {
+for (const [name, board] of STARTING) test(`on the ${name} board, keys typed while it starts wait for Tecos's scan when STARTUP.CMD is late in A:'s directory`, { timeout: 300_000 }, async () => {
   const image = await card(recipeOn("MON3"));
   const a = driveA(image);
   const startup = a.read("STARTUP.CMD");
   a.erase("STARTUP.CMD");
   for (let i = 0; i < 60; i += 1) a.write(`F${String(i).padStart(4, "0")}.TXT`, Uint8Array.of(0x1a));
   a.write("STARTUP.CMD", startup);
-  const m = power(image, "glcd", 40);
+  const m = power(image, board, 40);
   m.enqueueInput("DIR\r", "matrix");
   assert.deepEqual(fates(m, 200_000_000), ["read", "read", "read", "read"], "every key read by Tecos");
   m.runUntil(() => /\[more\]|A:MON3>$/.test(m.text()), LIMIT, "DIR's listing");

@@ -73,17 +73,20 @@ test("the real width handler persists each choice and prepares the card even whe
     const v = parseContainer(image).volumes[0];
     const a = new CpmVolume(volumePayload(image, v), v.g);
     a.write("STARTUP.CMD", Buffer.from("USER 0\r\n\x1a", "latin1"));
+    // The VDP's console is VDP.SVC, which
+    // card.mjs requires on the card.
+    a.write("VDP.SVC", readFileSync(new URL("../tec-os/dist/files/VDP.SVC", import.meta.url)));
     const preference = startup(source, null, { writeFails });
     const { writes, stored } = preference;
     const page = pageHarness(image, { prepareCard, localStorageSet: preference.context.localStorageSet });
     assert.equal(page.elements.profile.value, "40");
     await page.context.powerOn();
-    assert.equal(Buffer.from(a.read("STARTUP.CMD", { text: true })).toString("latin1"), "CON PICO 40\nUSER 0\n");
+    assert.equal(Buffer.from(a.read("STARTUP.CMD", { text: true })).toString("latin1"), "CON VDP 40\nUSER 0\n");
     for (const width of ["32", "80", "40"]) {
       page.elements.profile.value = width;
       await page.handlers.profile({ target: { value: width } });
       assert.equal(page.state.width, width);
-      assert.equal(Buffer.from(a.read("STARTUP.CMD", { text: true })).toString("latin1"), `CON PICO ${width}\nUSER 0\n`);
+      assert.equal(Buffer.from(a.read("STARTUP.CMD", { text: true })).toString("latin1"), `CON VDP ${width}\nUSER 0\n`);
       assert.equal(stored.get(`${STORAGE}.width`), writeFails ? undefined : width);
     }
     assert.deepEqual(writes, [[`${STORAGE}.width`, "32"], [`${STORAGE}.width`, "80"], [`${STORAGE}.width`, "40"]]);

@@ -20,7 +20,7 @@ async function boot(width) {
 
 /**
  * Write two cells at row 2, column 3
- * straight to the PICO9918's name table
+ * straight to the VDP's name table
  * through VDPCTL (BFh) and VDPDAT (BEh):
  * ABI 6.2 retired PUTAT. Restore the
  * command processor's CPU registers.
@@ -85,8 +85,8 @@ for (const from of widths) for (const to of widths.filter((w) => w !== from)) {
   test(`directed width switch ${from} to ${to}`, { timeout: 120_000 }, async (t) => {
     const m = await boot(from);
     const mark = m.output.length;
-    m.typeMatrix(`con pico ${to}\r`);
-    m.runUntilChecked(() => m.ready() && m.text(mark).endsWith("A:SYSTEM>"), LIMIT, `CON PICO ${from} to ${to}`);
+    m.typeMatrix(`con vdp ${to}\r`);
+    m.runUntilChecked(() => m.ready() && m.text(mark).endsWith("A:SYSTEM>"), LIMIT, `CON VDP ${from} to ${to}`);
     assert.doesNotMatch(m.text(mark), /\?\r\n/, "the width command was accepted");
     checkConsole(m, to, t);
   });

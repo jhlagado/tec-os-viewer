@@ -1,6 +1,6 @@
 // Boot the page card on serial,
 // PICO9918, GLCD and dual-display boards.
-// Test PICO widths 80, 40 and 32.
+// Test VDP widths 80, 40 and 32.
 // A serial board at 40 must omit width
 // errors from startup.
 // With no card, require CARD? and no A>.
@@ -15,7 +15,7 @@ const BOOT = 300_000_000; // Boot and startup cycle limit.
 
 /** Read the selected console as rows. */
 function rows(m, board) {
-  if (BOARDS[board].tms) return m.screen(m.read(m.sym("PIWID")) || 80).map((l) => l.trimEnd());
+  if (BOARDS[board].tms) return m.screen().map((l) => l.trimEnd());
   if (BOARDS[board].matrix) return m.glcdScreen().map((l) => l.trimEnd());
   return m.serialText().split(/\r?\n/).map((l) => l.trimEnd());
 }

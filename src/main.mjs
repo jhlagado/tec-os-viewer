@@ -155,7 +155,13 @@ async function powerOnNow(options, replacement = null) {
       ...loaded,
       ...memoryProfile,
       sdImage: image,
+      // One display per board: the VDP
+      // board has no ST7920, so the ROM
+      // leaves the console to VDP.SVC,
+      // and the GLCD board's console is
+      // the ROM's own on the GLCD.
       tms: options.display === "tms",
+      glcd: options.display === "glcd",
       matrix: true,
       onSdWrite: () => {
         if (state.machine === machine && state.card === image && persistence.epoch === epoch) persistence.dirty(image, epoch);
